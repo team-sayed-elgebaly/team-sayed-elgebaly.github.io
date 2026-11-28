@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2a1240"><title>Team Sayed elgebaly</title><style>html, body, #root { margin: 0; min-height: 100%; }
+body { background: #f6f1fa; font-family: "KMR Melange Grotesk", -apple-system, "SF Arabic", "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif; }
+
+.we-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; margin-block: 8px 12px; padding: 8px; background: linear-gradient(135deg,#2a1240,#5b2a86 62%,#e6007e); border-radius: 16px; color: #fff; }
+.we-bar-t { flex: 1; min-width: 0; font-size: 18px; font-weight: 800; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.we-btn { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 12px; background: rgba(255,255,255,.18); color: #fff; font-size: 22px; cursor: pointer; font-family: inherit; }
+.we-btn:active { background: rgba(255,255,255,.34); }
+.we-menu { display: grid; gap: 6px; margin-block-end: 12px; padding: 8px; background: #fff; border: 1px solid #e7dcf3; border-radius: 16px; box-shadow: 0 6px 20px rgba(91,42,134,.15); }
+.we-menu-i { min-height: 50px; padding: 0 14px; text-align: start; font: inherit; font-size: 18px; font-weight: 700; color: #3d1b5c; background: #faf7fd; border: 0; border-radius: 12px; cursor: pointer; }
+.we-menu-i.is-on { background: #5b2a86; color: #fff; }
+.we-input { box-sizing: border-box; width: 100%; min-height: 52px; margin-block-end: 12px; padding: 0 16px; font: inherit; font-size: 18px; border: 2px solid #c9aee6; border-radius: 14px; background: #fff; color: #2a1a3a; }
+.we-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (min-width: 700px) { .we-grid { grid-template-columns: repeat(3, 1fr); } }
+.we-tile { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; min-height: 168px; padding: 14px; border: 0; border-radius: 20px; color: #fff; text-align: start; font: inherit; cursor: pointer; box-shadow: 0 6px 16px rgba(91,42,134,.25); }
+.we-tile:active { transform: scale(.97); }
+.we-tile-s { min-height: 120px; }
+.we-tile-icon { font-size: 40px; line-height: 1; margin-block-end: auto; }
+.we-tile-n { margin-block-end: auto; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; background: #ffc800; color: #2a1240; font-size: 17px; font-weight: 800; }
+.we-tile-ar { font-size: 20px; font-weight: 800; line-height: 1.4; }
+.we-tile-en { font-size: 13px; line-height: 1.4; opacity: .95; text-align: start; }
+
+.we-panel { margin-block-end: 16px; border-radius: 14px; overflow: hidden; border: 1px solid #ece2f6; }
+.we-panel-h {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 9px 12px;
+    background: linear-gradient(135deg, #2a1240, #5b2a86 62%, #e6007e);
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+}
+.we-panel-n {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: #ffc800;
+    color: #2a1240;
+    font-size: 12px;
+    font-weight: 800;
+}
+.we-panel-en { margin-inline-start: auto; font-size: 11px; font-weight: 400; opacity: 0.92; text-align: start; }
+
+.we-items { padding: 2px 12px; }
+.we-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-block-end: 1px solid #f0eaf7; }
+.we-item:last-child { border-block-end: 0; }
+.we-mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-block-start: 2px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.we-item-ok .we-mark { background: #e7f6ec; color: #15803d; }
+.we-item-no .we-mark { background: #fdeaea; color: #b91c1c; }
+.we-item-warn .we-mark { background: #fff4e5; color: #b45309; }
+.we-item-step .we-mark { background: #5b2a86; color: #fff; }
+.we-item-plain .we-mark { background: #f1eff0; color: #6b7280; }
+
+.we-item-body { flex: 1; min-width: 0; }
+.we-item-ar { display: block; font-size: 18px; line-height: 1.8; color: #2a1a3a; }
+.we-item-en { display: block; margin-block-start: 2px; font-size: 13.5px; line-height: 1.5; color: #6b5a7a; text-align: start; }
+
+.we-say {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: #fff;
+    border: 1px solid #e7dcf3;
+    border-radius: 999px;
+    font-size: 17px;
+    cursor: pointer;
+}
+.we-say:hover { border-color: #c9aee6; }
+.we-say.is-on { background: #5b2a86; border-color: #5b2a86; }
+
+.we-path { margin: 10px 12px; padding: 0; list-style: none; counter-reset: step; }
+.we-path li {
+    position: relative;
+    margin-block-end: 6px;
+    padding: 9px 36px 9px 10px;
+    background: #f7f3fb;
+    border-radius: 10px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #2a1a3a;
+    text-align: start;
+    counter-increment: step;
+}
+.we-path li::before {
+    content: counter(step);
+    position: absolute;
+    inset-inline-end: 9px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: #5b2a86;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.we-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px 2px; }
+.we-chip { padding: 5px 10px; background: #f4eefb; border-radius: 8px; font-size: 15px; color: #3d1b5c; text-align: start; }
+
+.we-script { position: relative; margin: 10px 12px; padding: 12px 56px 12px 12px; border: 1px dashed #c9aee6; border-radius: 12px; background: #fbf8fe; }
+.we-script-t { font-size: 11px; font-weight: 700; color: #5b2a86; margin-block-end: 4px; }
+.we-script p { margin: 0; font-size: 17px; line-height: 1.85; color: #2a1a3a; }
+.we-script .we-say { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; }
+
+.we-tiers { display: grid; gap: 8px; padding: 10px 12px 4px; }
+@media (min-width: 600px) { .we-tiers { grid-template-columns: repeat(3, 1fr); } }
+.we-tier { padding: 12px; border: 1px solid #ece2f6; border-radius: 12px; background: #fbf8fe; }
+.we-tier-top { display: flex; align-items: center; gap: 8px; }
+.we-tier-gb { font-size: 20px; font-weight: 800; color: #5b2a86; }
+.we-tier-days { padding: 2px 8px; background: #fff; border: 1px solid #e7dcf3; border-radius: 999px; font-size: 11px; color: #6b5a7a; }
+.we-tier-top .we-say { margin-inline-start: auto; width: 38px; height: 38px; font-size: 15px; }
+.we-tier-who { margin-block-start: 6px; font-size: 12px; font-weight: 700; color: #e6007e; text-align: start; }
+.we-tier-range { font-size: 13px; color: #2a1a3a; }
+.we-tier-plans { margin-block-start: 2px; font-size: 11px; color: #6b5a7a; text-align: start; }
+
+.we-table { margin: 10px 12px; border: 1px solid #ece2f6; border-radius: 10px; overflow: hidden; font-size: 15px; }
+.we-tr { display: grid; grid-template-columns: 1.7fr 1fr 1fr; border-block-start: 1px solid #f0eaf7; }
+.we-tr span { padding: 9px 8px; line-height: 1.5; }
+.we-th { border-block-start: 0; background: #f4eefb; font-weight: 700; color: #3d1b5c; }
+.we-tr-2 { grid-template-columns: 1.6fr 1fr; }
+.we-tr-2 span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; color: #5b2a86; }
+
+.we-hit { margin-block-end: 8px; padding: 6px 10px 0; border: 1px solid #ece2f6; border-radius: 12px; }
+.we-hit-sec { display: block; padding-block-start: 4px; font-size: 11px; font-weight: 700; color: #5b2a86; }
+
+.we-note { margin: 10px 12px 12px; font-size: 14px; line-height: 1.6; color: #6b5a7a; }
+.we-empty { padding: 20px 0; text-align: center; font-size: 14px; color: #6b5a7a; }
+
+.we-head{padding:18px 4px 4px;text-align:center}.we-head h1{margin:0;font-size:26px;color:#3d1b5c;letter-spacing:0}
+#app{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+.we-bar{margin-block:8px 14px}
+</style></head><body><div id="app"></div><script>var TOPICS=[{"id":"ivr","ar":"أرقام التحويل IVR","en":"IVR Menu · Transfer Numbers","icon":"☎️","sub":"تحويل العميل للقسم المناسب","panels":[{"id":"i-list","ar":"أرقام الأقسام","en":"Transfer numbers","items":[],"note":"اختار القسم المناسب وحوّل العميل في أسرع وقت.","table":{"head":["القسم","رقم التحويل"],"rows":[["قسم الفايبر · FTTH","86251"],["قسم وي جولد وإنديجو · WE Gold & Indigo","641888"],["قسم موبايل 015 · GSM أو Prepaid","641712"],["قسم الإلغاء · Cancellation & Retention","642065"],["قسم الإيميل · Email & Hosting","86670"],["قسم باقات We mix · We mix Packages","66713"],["Static IP & option back","86670"],["قسم وي لايف أو IPTV · WE Life / IPTV","642115"]]}}]},{"id":"adjust","ar":"تعديل خط الموبايل","en":"WE Mobile Line Adjustment","icon":"📱","sub":"تعويض على خط الموبايل","panels":[{"id":"a-cond","ar":"الشروط","en":"Conditions","items":[{"id":"ac1","tone":"ok","ar":"باقة الـ FBB لازم تكون Active ومش Throttling.","en":"FBB is Active, not throttled"},{"id":"ac2","tone":"ok","ar":"الخط المتعوَّض لازم يكون Active.","en":"Mobile line must be Active"},{"id":"ac3","tone":"ok","ar":"باقات FMC بتتعوَّض على الـ FMC Group.","en":"FMC plans: adjust at FMC Group"},{"id":"ac4","tone":"ok","ar":"الشات: أي رقم تحت الحساب المصري.","en":"Chat: any number on the account"},{"id":"ac5","tone":"no","ar":"Voice Down بس: مفيش تعويض.","en":"Voice Down only: no compensation"},{"id":"ac6","tone":"no","ar":"ممنوع على Corporate One وخطوط Student.","en":"Corporate One & Student: not allowed"}]},{"id":"a-val","ar":"الصلاحية","en":"Validation","items":[{"id":"av1","tone":"step","n":1,"ar":"مرة واحدة لكل Ticket أو Outage.","en":"Once per Ticket or Outage"},{"id":"av2","tone":"step","n":2,"ar":"مرتين في الشهر الميلادي، وللـ Postpaid لكل Bill Cycle.","en":"Twice per calendar month (Postpaid: per Bill Cycle)"},{"id":"av3","tone":"step","n":3,"ar":"اتأكد إنه ما اتعملش قبل كده: Limit Query Transaction للموبايل، و SRs للـ FBB.","en":"Check it was not done before"},{"id":"av4","tone":"step","n":4,"ar":"معندوش خط WE؟ يشتري خط بحوالي ٨١ جنيه.","en":"No WE line: buy one (about 81 EGP)"},{"id":"av5","tone":"warn","ar":"لو اترفض: Technical Concession.","en":"If refused: Technical Concession"}]},{"id":"a-comp","ar":"التكوين","en":"Compensation","items":[],"tiers":[{"gb":"5 GB","days":"٣ أيام","who":"FL agent","range":"من ٥٠ لـ ١٥٠ جيجا","plans":"WE Telephone 90 / 145"},{"gb":"10 GB","days":"٧ أيام","who":"CLM","range":"من ٢٠٠ لـ ٥٠٠ جيجا","plans":"WE Telephone 230 · Life Classic"},{"gb":"20 GB","days":"١٥ يوم","who":"CLM","range":"٧٥٠ جيجا أو أكتر","plans":"WE Life · Sonic · Annual · WE space"}],"table":{"head":["الحالة","الكمية","المدة"],"rows":[["Outage أقل من ٢٤ ساعة","3 GB","يومين"],["Stability (TTS)","3 GB","يومين"]]}},{"id":"a-create","ar":"الإنشاء","en":"Creation","items":[{"id":"acr1","tone":"step","n":1,"ar":"اكتب رقم الـ FBB ورقم الـ TKT أو الـ Outage في خانة الوصف.","en":"Add FBB number + TKT/Outage ID in Description"},{"id":"acr2","tone":"step","n":2,"ar":"من خانة Type اختار WE Gold Free Internet، كود ١٢٥٦٥٨٣٠٥٨.","en":"Type: 1256583058 | WE Gold Free Internet"},{"id":"acr3","tone":"step","n":3,"ar":"السبب في Zero SEL: Disconnection by mistake.","en":"Zero SEL reason: Disconnection by mistake"},{"id":"acr4","tone":"step","n":4,"ar":"الـ SLA بتاع طلب الـ CLM: ١٥ دقيقة.","en":"CLM request SLA: 15 min"}]},{"id":"a-limit","ar":"المراجعة","en":"Limit Query","items":[],"path":["Account Receivable","Limit Query Transaction","Search by mobile number","Add date","Check type & reason"]},{"id":"a-srs","ar":"الـ SRs","en":"SR Options","items":[],"path":["FBB Non Tech Inquiry","Billing Adjustment-WE Line","Level 3"],"note":"الاختيارات اللي تظهر بعد المسار ده:","chips":["Customer accept / refuse","Customer don’t have WE line","Compensation added on new line","WE mobile line adjustment (within / after SLA)","Compensation added before","Not Eligible / throttling speed","Waiting CST feedback","Contact from different account"]}]},{"id":"rj","ar":"Data Down RJ","en":"Customer Has No Landline · RJ11 Test","icon":"🌐","sub":"اختبار الكابل الأرضي","panels":[{"id":"r-case","ar":"الحالة","en":"1. Case","items":[{"id":"rc1","tone":"plain","ar":"في الـ Data Down Case والعميل ملوش تليفون أرضي، بتمشي في الخطوات دي قبل ما تعمل Run Self-test.","en":"Data Down + no landline: follow these steps first"}],"chips":["Data status: Down","Customer has Phone set: No"]},{"id":"r-cable","ar":"فصل الكابيل","en":"2. Cable Disconnection","items":[{"id":"rcb1","tone":"step","n":1,"ar":"وضّح للعميل إنه بيفصل كابل RJ11 من الـ DSL Port في الراوتر.","en":"Unplug RJ11 from the DSL port"},{"id":"rcb2","tone":"step","n":2,"ar":"يوصّله في الـ LAN Port، وتتأكد إن الكابل متوصل كويس.","en":"Plug it into a LAN port, seated well"}],"chips":["ADSL [1]","LAN1 [2]"]},{"id":"r-hold","ar":"Hold والاتصال بالأرضي","en":"3. Hold & Landline Call","items":[{"id":"rh1","tone":"plain","ar":"خد العميل Hold بعد ما تقولّه الـ Script، واتصل على الرقم الأرضي بتاعه.","en":"Hold the customer, then call the landline"}],"script":"حضرتك نظرًا لعدم وجود تليفون أرضي، هنعمل خطوة علشان نطمن إن الحرارة واصلة لخط حضرتك."},{"id":"r-back","ar":"رجّع الكابيل وافحص","en":"4. Reconnect & Check","items":[{"id":"rb1","tone":"plain","ar":"ارجع من الـ Hold ورجّع توصيل الكابل في الـ DSL Port بشكل طبيعي.","en":"End hold, replug into the DSL port"},{"id":"rb2","tone":"plain","ar":"اتأكد إذا كان لمبة الـ ADSL بقت Up ولا لسه Down.","en":"Check the ADSL LED: Up or Down"}],"chips":["Down ✕","Up ✓"]},{"id":"r-status","ar":"حسب حالة الخط","en":"5. Line Status","items":[{"id":"rs1","tone":"no","ar":"لو الخط لسه Down: صعّد مشكلة العميل بشكل عادي، واعمل SR Not Solved.","en":"Still Down: escalate, SR Not Solved"},{"id":"rs2","tone":"ok","ar":"لو الخط بقى Up: اتأكد إن العميل معندوش Instability عن طريق Run ASSIA Clear view، مع Last fix within 24 hours from now، ثم check result real time.","en":"Up: run ASSIA Clear view, last fix within 24h, check real time"},{"id":"rs3","tone":"warn","ar":"لو النتيجة Other Result أو Technical Dispatch: تابع مع العميل مشكلة الـ Instability.","en":"Other Result / Technical Dispatch: follow up instability"},{"id":"rs4","tone":"ok","ar":"لو No DSL Physical Layer: وضّح للعميل إن المشكلة انحلت بعد ما اتأكدنا إن الحرارة واصلة، واعمل SR Solved.","en":"No DSL Physical Layer: SR Solved"}]},{"id":"r-bss","ar":"BSS - SR","en":"6. BSS - SR","items":[{"id":"rbs1","tone":"plain","ar":"لو الخط اتصلح: Create · Solved after reconnect (RJ11) · Data Down · FBB Tech Problem · الحالة: الخط اتصلح.","en":"Solved after reconnect (RJ11)"},{"id":"rbs2","tone":"plain","ar":"لو الخط لسه Down: Create · Not Solved after reconnect (RJ11) · Data Down · FBB Tech Problem · الحالة: الخط لسه Down.","en":"Not Solved after reconnect (RJ11)"}]},{"id":"r-why","ar":"لو العميل سأل: ليه الخطوة دي؟","en":"Why this step","items":[{"id":"rw1","tone":"plain","ar":"قولّه إنها خطوة هتساعدنا نتأكد إن الحرارة واصلة لخط حضرتك، وإنه هيقدر يرجع الكابل مكانه بعدها.","en":"Reassure: it checks the line reaches you"}],"note":"سؤالهم غالبًا: إيه الفرق بين LAN Port و ADSL Port؟"}]}];</script><script>(function () {
+  var COLORS = { ivr: 'linear-gradient(135deg,#5b2a86,#8b2f9e)', adjust: 'linear-gradient(135deg,#e6007e,#ff5fa8)', rj: 'linear-gradient(135deg,#ff9f1a,#ffc800)' };
+  var MARKS = { ok: '✓', no: '✕', warn: '!', step: '', plain: '•' };
+  var st = { topic: null, panel: null, q: '', searching: false, menu: false, speaking: null, note: '' };
+  var root = document.getElementById('app');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function findT(id) { for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].id === id) return TOPICS[i]; return null; }
+  function findP(t, id) { for (var i = 0; i < t.panels.length; i++) if (t.panels[i].id === id) return t.panels[i]; return null; }
+  function ink(id) { return id === 'rj' ? '#2a1240' : '#fff'; }
+  var texts = {};
+  function say(id) {
+    var synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { st.note = 'المتصفح ده مش بيدعم القراءة الصوتية.'; render(); return; }
+    synth.cancel();
+    if (st.speaking === id) { st.speaking = null; render(); return; }
+    var u = new SpeechSynthesisUtterance(texts[id]);
+    u.lang = 'ar-EG'; u.rate = 0.95;
+    u.onend = u.onerror = function () { st.speaking = null; render(); };
+    synth.speak(u); st.speaking = id; st.note = ''; render();
+  }
+  function stop() { try { window.speechSynthesis.cancel(); } catch (e) {} st.speaking = null; }
+  function btn(id) { return '<button type="button" class="we-say' + (st.speaking === id ? ' is-on' : '') + '" data-say="' + esc(id) + '" aria-label="اقرأ بالصوت">' + (st.speaking === id ? '⏹' : '🔊') + '</button>'; }
+  function item(i) {
+    texts[i.id] = i.ar;
+    return '<div class="we-item we-item-' + i.tone + '"><span class="we-mark">' + (i.tone === 'step' ? i.n : MARKS[i.tone]) + '</span><span class="we-item-body"><span class="we-item-ar">' + esc(i.ar) + '</span>' + (i.en ? '<span class="we-item-en" dir="ltr">' + esc(i.en) + '</span>' : '') + '</span>' + btn(i.id) + '</div>';
+  }
+  function panelHtml(t, p) {
+    var h = '<section class="we-panel"><h3 class="we-panel-h" style="background:' + COLORS[t.id] + ';color:' + ink(t.id) + '"><span class="we-panel-ar">' + esc(t.ar) + '</span><span class="we-panel-en" dir="ltr">' + esc(p.en) + '</span></h3>';
+    if (p.path) h += '<ol class="we-path">' + p.path.map(function (s) { return '<li dir="ltr">' + esc(s) + '</li>'; }).join('') + '</ol>';
+    if (p.chips) h += '<div class="we-chips">' + p.chips.map(function (c) { return '<span class="we-chip" dir="' + (/[A-Za-z]/.test(c) ? 'ltr' : 'rtl') + '">' + esc(c) + '</span>'; }).join('') + '</div>';
+    if (p.script) { texts[p.id + '-s'] = p.script; h += '<div class="we-script"><div class="we-script-t">Script للعميل</div><p>' + esc(p.script) + '</p>' + btn(p.id + '-s') + '</div>'; }
+    if (p.tiers) h += '<div class="we-tiers">' + p.tiers.map(function (t2) { texts[t2.gb] = t2.gb + '، ' + t2.days + '، ' + t2.who + '، ' + t2.range; return '<div class="we-tier"><div class="we-tier-top"><span class="we-tier-gb">' + esc(t2.gb) + '</span><span class="we-tier-days">' + esc(t2.days) + '</span>' + btn(t2.gb) + '</div><div class="we-tier-who" dir="ltr">' + esc(t2.who) + '</div><div class="we-tier-range">' + esc(t2.range) + '</div><div class="we-tier-plans" dir="ltr">' + esc(t2.plans) + '</div></div>'; }).join('') + '</div>';
+    if (p.table) {
+      var two = p.table.head.length === 2 ? ' we-tr-2' : '';
+      h += '<div class="we-table"><div class="we-tr we-th' + two + '">' + p.table.head.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
+        p.table.rows.map(function (r) { return '<div class="we-tr' + two + '">' + r.map(function (c, i) { return '<span dir="' + (i === 0 ? 'rtl' : 'ltr') + '">' + esc(c) + '</span>'; }).join('') + '</div>'; }).join('') + '</div>';
+    }
+    if (p.items.length) h += '<div class="we-items">' + p.items.map(item).join('') + '</div>';
+    if (p.note) h += '<p class="we-note">' + esc(p.note) + '</p>';
+    return h + '</section>';
+  }
+  function render() {
+    var t = st.topic ? findT(st.topic) : null, p = t && st.panel ? findP(t, st.panel) : null, q = st.q.trim();
+    var atHome = !t && !q;
+    var title = q ? 'نتائج البحث' : p ? p.ar : t ? t.ar : '';
+    var h = '<header class="we-head"><h1>Team Sayed elgebaly</h1></header><div class="we-bar"><button type="button" class="we-btn" data-act="menu" aria-label="المنيو">☰</button>' +
+      (atHome ? '' : '<button type="button" class="we-btn" data-act="back" aria-label="رجوع">→</button>') +
+      '<span class="we-bar-t">' + esc(title) + '</span><button type="button" class="we-btn" data-act="search" aria-label="بحث">🔍</button></div>';
+    if (st.menu) h += '<nav class="we-menu"><button type="button" class="we-menu-i" data-act="home">🏠 كل الأدوات</button>' + TOPICS.map(function (x) { return '<button type="button" class="we-menu-i' + (x.id === st.topic ? ' is-on' : '') + '" data-topic="' + x.id + '">' + x.icon + ' ' + esc(x.ar) + '</button>'; }).join('') + '</nav>';
+    if (st.searching || q) h += '<input id="q" class="we-input" type="search" value="' + esc(st.q) + '" placeholder="دوّر على كلمة...">';
+    if (q) {
+      var needle = q.toLowerCase(), hits = '', n = 0;
+      TOPICS.forEach(function (tt) { tt.panels.forEach(function (pp) { pp.items.forEach(function (i) { if ((i.ar + ' ' + (i.en || '')).toLowerCase().indexOf(needle) > -1) { n++; hits += '<div class="we-hit"><span class="we-hit-sec">' + esc(tt.ar) + ' · ' + esc(pp.ar) + '</span>' + item(i) + '</div>'; } }); }); });
+      h += '<div>' + (n ? hits : '<p class="we-empty">مفيش نتائج للكلمة دي. جرّب كلمة تانية.</p>') + '</div>';
+    } else if (!t) {
+      h += '<div class="we-grid">' + TOPICS.map(function (x) { return '<button type="button" class="we-tile" style="background:' + COLORS[x.id] + ';color:' + ink(x.id) + '" data-topic="' + x.id + '"><span class="we-tile-icon">' + x.icon + '</span><span class="we-tile-ar">' + esc(x.ar) + '</span><span class="we-tile-en" dir="ltr">' + esc(x.en) + '</span></button>'; }).join('') + '</div>';
+    } else if (!p) {
+      h += '<div class="we-grid">' + t.panels.map(function (pp, i) { return '<button type="button" class="we-tile we-tile-s" style="background:' + COLORS[t.id] + ';color:' + ink(t.id) + '" data-panel="' + pp.id + '"><span class="we-tile-n">' + (i + 1) + '</span><span class="we-tile-ar">' + esc(pp.ar) + '</span><span class="we-tile-en" dir="ltr">' + esc(pp.en) + '</span></button>'; }).join('') + '</div>';
+    } else h += panelHtml(t, p);
+    if (st.note) h += '<p class="we-note">' + esc(st.note) + '</p>';
+    var focus = document.activeElement && document.activeElement.id === 'q';
+    root.innerHTML = h;
+    var qi = document.getElementById('q');
+    if (qi && (focus || st.searching)) { qi.focus(); var l = qi.value.length; try { qi.setSelectionRange(l, l); } catch (e) {} }
+  }
+  function openTopic(id) { stop(); st.menu = false; st.searching = false; st.q = ''; st.topic = id; var t = findT(id); st.panel = t.panels.length === 1 ? t.panels[0].id : null; render(); window.scrollTo(0, 0); }
+  root.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act],[data-topic],[data-panel],[data-say]'); if (!el) return;
+    if (el.hasAttribute('data-say')) return say(el.getAttribute('data-say'));
+    if (el.hasAttribute('data-topic')) return openTopic(el.getAttribute('data-topic'));
+    if (el.hasAttribute('data-panel')) { stop(); st.panel = el.getAttribute('data-panel'); render(); window.scrollTo(0, 0); return; }
+    var a = el.getAttribute('data-act');
+    if (a === 'menu') { st.menu = !st.menu; render(); }
+    else if (a === 'search') { st.searching = !st.searching; if (!st.searching) st.q = ''; st.menu = false; render(); }
+    else if (a === 'home') { stop(); st.menu = false; st.searching = false; st.q = ''; st.topic = null; st.panel = null; render(); }
+    else if (a === 'back') {
+      stop();
+      var t = st.topic ? findT(st.topic) : null;
+      if (st.q.trim() || st.searching) { st.searching = false; st.q = ''; }
+      else if (st.panel && t && t.panels.length > 1) st.panel = null;
+      else { st.topic = null; st.panel = null; }
+      render();
+    }
+  });
+  root.addEventListener('input', function (e) { if (e.target.id === 'q') { st.q = e.target.value; render(); } });
+  render();
+})();
+</script></body></html>
