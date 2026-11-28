@@ -164,6 +164,8 @@ body { background: #f6f1fa; font-family: "KMR Melange Grotesk", -apple-system, "
 .we-th{background:#5b2a86;color:#fff}
 .we-table{overflow-x:auto}
 .we-tr span{overflow-wrap:anywhere}
+.we-head{padding:14px 0 0;text-align:center}.we-head h1{margin:0;font-size:24px;font-weight:900;color:#5b2a86;letter-spacing:.3px}
+.we-cards{display:grid;gap:10px;padding:8px}.we-card{background:#faf7fd;border:1px solid #e7dcf3;border-radius:14px;padding:6px 12px}.we-card-r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #eee3f7}.we-card-r:last-child{border:0}.we-card-k{color:#e6007e;font-weight:800;font-size:14px;flex:none}.we-card-v{font-weight:700;text-align:end}
 </style></head><body><div id="app"></div><script>var TOPICS = [
 { id:'ivr', icon:'📞', title:'IVR Menu', sub:'ارقام التحويل للأقسام التانية', panels:[
  { id:'ivr1', ar:'ارقام التحويل للأقسام التانية', en:'IVR Menu', note:'اختار القسم المناسب .. وهنوصلك في أسرع وقت',
@@ -332,9 +334,11 @@ body { background: #f6f1fa; font-family: "KMR Melange Grotesk", -apple-system, "
     if (p.tiers) h += '<div class="we-tiers">' + p.tiers.map(function (t2) { var id = 't' + (uid++); texts[id] = t2.gb + '، ' + t2.days + '، ' + t2.who + '، ' + t2.range; return '<div class="we-tier"><div class="we-tier-top"><span class="we-tier-gb">' + esc(t2.gb) + '</span><span class="we-tier-days">' + esc(t2.days) + '</span>' + btn(id) + '</div><div class="we-tier-who" dir="ltr">' + esc(t2.who) + '</div><div class="we-tier-range" dir="ltr">' + esc(t2.range) + '</div><div class="we-tier-plans" dir="ltr">' + esc(t2.plans) + '</div></div>'; }).join('') + '</div>';
     if (p.items) h += '<div class="we-items">' + p.items.map(function (i) { return item(i, p.id); }).join('') + '</div>';
     if (p.script) { var sid = 's' + (uid++); texts[sid] = p.script; h += '<div class="we-script"><div class="we-script-t">Script للعميل</div><p>' + esc(p.script) + '</p>' + btn(sid) + '</div>'; }
-    if (p.table) {
+    if (p.table && p.table.head.length > 3) {
+      h += '<div class="we-cards">' + p.table.rows.map(function (r) { return '<div class="we-card">' + r.map(function (x, i) { return '<div class="we-card-r"><span class="we-card-k" dir="auto">' + esc(p.table.head[i]) + '</span><span class="we-card-v" dir="auto">' + esc(x) + '</span></div>'; }).join('') + '</div>'; }).join('') + '</div>';
+    } else if (p.table) {
       var c = p.table.head.length, two = c === 2 ? ' we-tr-2' : c === 3 ? ' we-tr-3' : '';
-      h += '<div class="we-table"><div class="we-tr we-th' + two + '">' + p.table.head.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
+      h += '<div class="we-table" dir="' + (/[\u0600-\u06FF]/.test(p.table.head[0]) ? 'rtl' : 'ltr') + '"><div class="we-tr we-th' + two + '">' + p.table.head.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
         p.table.rows.map(function (r) { return '<div class="we-tr' + two + '">' + r.map(function (x, i) { return '<span dir="auto">' + esc(x) + '</span>'; }).join('') + '</div>'; }).join('') + '</div>';
     }
     if (p.chips) h += '<div class="we-chips">' + p.chips.map(function (c) { return '<span class="we-chip" dir="auto">' + esc(c) + '</span>'; }).join('') + '</div>';
