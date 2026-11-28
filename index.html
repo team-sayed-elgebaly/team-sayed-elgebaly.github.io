@@ -146,20 +146,166 @@ body { background: #f6f1fa; font-family: "KMR Melange Grotesk", -apple-system, "
 
 .we-note { margin: 10px 12px 12px; font-size: 14px; line-height: 1.6; color: #6b5a7a; }
 .we-empty { padding: 20px 0; text-align: center; font-size: 14px; color: #6b5a7a; }
+.we-bar{background:linear-gradient(135deg,#2a1240,#5b2a86 62%,#e6007e)}
+.we-btn{width:42px;height:42px}
+.we-tile-icon{font-size:38px;line-height:1}
+.we-tile-en{font-weight:800;font-size:17px;line-height:1.25}
+.we-tile-ar{font-size:13px;opacity:.92;line-height:1.35;font-weight:600}
+.we-sub{margin:0 0 12px;color:#5b2a86;font-weight:700;text-align:center}
+.we-item-h{display:block;font-weight:800;color:#5b2a86;margin-bottom:2px;white-space:pre-line}
+.we-hit{display:block;width:100%;text-align:start;font:inherit;background:#fff;border:1px solid #e7dcf3;border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer}
+.we-hit-sec{display:block;font-weight:800;color:#e6007e;font-size:14px}
+.we-hit-txt{display:block;color:#3d1b5c;font-size:14px;margin-top:4px}
+.we-index{display:grid;gap:12px}
+.we-ix{display:grid;gap:6px;background:#fff;border:1px solid #e7dcf3;border-radius:16px;padding:8px}
+.we-ix-t{min-height:48px;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;text-align:start;padding:0 14px}
+.we-ix-s{min-height:44px;border:0;border-radius:10px;background:#faf7fd;color:#3d1b5c;font:inherit;font-weight:700;text-align:start;padding:0 14px;cursor:pointer;border-inline-start:4px solid #ffc800}
+.we-tr-3{grid-template-columns:1.2fr 1fr 1fr}
+.we-th{background:#5b2a86;color:#fff}
+.we-table{overflow-x:auto}
+.we-tr span{overflow-wrap:anywhere}
+</style></head><body><div id="app"></div><script>var TOPICS = [
+{ id:'ivr', icon:'📞', title:'IVR Menu', sub:'ارقام التحويل للأقسام التانية', panels:[
+ { id:'ivr1', ar:'ارقام التحويل للأقسام التانية', en:'IVR Menu', note:'اختار القسم المناسب .. وهنوصلك في أسرع وقت',
+   table:{ head:['القسم','رقم التحويل'], rows:[
+     ['قسم الفايبر · FTTH','86251'],
+     ['قسم وي جولد و انديجو · WE Gold & Indigo','641888'],
+     ['قسم موبايل GSM 015 · Prepaid','641712'],
+     ['قسم الإلغاء · Cancellation & Retention','642065'],
+     ['قسم الايميل · Email & Hosting','86670'],
+     ['قسم باقات We mix · We mix Packages','66713'],
+     ['static IP & option back','86670'],
+     ['قسم وي لايف أو IPTV · WE Life / IPTV','642115'] ] } } ] },
 
-.we-head{padding:18px 4px 4px;text-align:center}.we-head h1{margin:0;font-size:26px;color:#3d1b5c;letter-spacing:0}
-#app{max-width:760px;margin:0 auto;padding:12px 14px 40px}
-.we-bar{margin-block:8px 14px}
-</style></head><body><div id="app"></div><script>var TOPICS=[{"id":"ivr","ar":"أرقام التحويل IVR","en":"IVR Menu · Transfer Numbers","icon":"☎️","sub":"تحويل العميل للقسم المناسب","panels":[{"id":"i-list","ar":"أرقام الأقسام","en":"Transfer numbers","items":[],"note":"اختار القسم المناسب وحوّل العميل في أسرع وقت.","table":{"head":["القسم","رقم التحويل"],"rows":[["قسم الفايبر · FTTH","86251"],["قسم وي جولد وإنديجو · WE Gold & Indigo","641888"],["قسم موبايل 015 · GSM أو Prepaid","641712"],["قسم الإلغاء · Cancellation & Retention","642065"],["قسم الإيميل · Email & Hosting","86670"],["قسم باقات We mix · We mix Packages","66713"],["Static IP & option back","86670"],["قسم وي لايف أو IPTV · WE Life / IPTV","642115"]]}}]},{"id":"adjust","ar":"تعديل خط الموبايل","en":"WE Mobile Line Adjustment","icon":"📱","sub":"تعويض على خط الموبايل","panels":[{"id":"a-cond","ar":"الشروط","en":"Conditions","items":[{"id":"ac1","tone":"ok","ar":"باقة الـ FBB لازم تكون Active ومش Throttling.","en":"FBB is Active, not throttled"},{"id":"ac2","tone":"ok","ar":"الخط المتعوَّض لازم يكون Active.","en":"Mobile line must be Active"},{"id":"ac3","tone":"ok","ar":"باقات FMC بتتعوَّض على الـ FMC Group.","en":"FMC plans: adjust at FMC Group"},{"id":"ac4","tone":"ok","ar":"الشات: أي رقم تحت الحساب المصري.","en":"Chat: any number on the account"},{"id":"ac5","tone":"no","ar":"Voice Down بس: مفيش تعويض.","en":"Voice Down only: no compensation"},{"id":"ac6","tone":"no","ar":"ممنوع على Corporate One وخطوط Student.","en":"Corporate One & Student: not allowed"}]},{"id":"a-val","ar":"الصلاحية","en":"Validation","items":[{"id":"av1","tone":"step","n":1,"ar":"مرة واحدة لكل Ticket أو Outage.","en":"Once per Ticket or Outage"},{"id":"av2","tone":"step","n":2,"ar":"مرتين في الشهر الميلادي، وللـ Postpaid لكل Bill Cycle.","en":"Twice per calendar month (Postpaid: per Bill Cycle)"},{"id":"av3","tone":"step","n":3,"ar":"اتأكد إنه ما اتعملش قبل كده: Limit Query Transaction للموبايل، و SRs للـ FBB.","en":"Check it was not done before"},{"id":"av4","tone":"step","n":4,"ar":"معندوش خط WE؟ يشتري خط بحوالي ٨١ جنيه.","en":"No WE line: buy one (about 81 EGP)"},{"id":"av5","tone":"warn","ar":"لو اترفض: Technical Concession.","en":"If refused: Technical Concession"}]},{"id":"a-comp","ar":"التكوين","en":"Compensation","items":[],"tiers":[{"gb":"5 GB","days":"٣ أيام","who":"FL agent","range":"من ٥٠ لـ ١٥٠ جيجا","plans":"WE Telephone 90 / 145"},{"gb":"10 GB","days":"٧ أيام","who":"CLM","range":"من ٢٠٠ لـ ٥٠٠ جيجا","plans":"WE Telephone 230 · Life Classic"},{"gb":"20 GB","days":"١٥ يوم","who":"CLM","range":"٧٥٠ جيجا أو أكتر","plans":"WE Life · Sonic · Annual · WE space"}],"table":{"head":["الحالة","الكمية","المدة"],"rows":[["Outage أقل من ٢٤ ساعة","3 GB","يومين"],["Stability (TTS)","3 GB","يومين"]]}},{"id":"a-create","ar":"الإنشاء","en":"Creation","items":[{"id":"acr1","tone":"step","n":1,"ar":"اكتب رقم الـ FBB ورقم الـ TKT أو الـ Outage في خانة الوصف.","en":"Add FBB number + TKT/Outage ID in Description"},{"id":"acr2","tone":"step","n":2,"ar":"من خانة Type اختار WE Gold Free Internet، كود ١٢٥٦٥٨٣٠٥٨.","en":"Type: 1256583058 | WE Gold Free Internet"},{"id":"acr3","tone":"step","n":3,"ar":"السبب في Zero SEL: Disconnection by mistake.","en":"Zero SEL reason: Disconnection by mistake"},{"id":"acr4","tone":"step","n":4,"ar":"الـ SLA بتاع طلب الـ CLM: ١٥ دقيقة.","en":"CLM request SLA: 15 min"}]},{"id":"a-limit","ar":"المراجعة","en":"Limit Query","items":[],"path":["Account Receivable","Limit Query Transaction","Search by mobile number","Add date","Check type & reason"]},{"id":"a-srs","ar":"الـ SRs","en":"SR Options","items":[],"path":["FBB Non Tech Inquiry","Billing Adjustment-WE Line","Level 3"],"note":"الاختيارات اللي تظهر بعد المسار ده:","chips":["Customer accept / refuse","Customer don’t have WE line","Compensation added on new line","WE mobile line adjustment (within / after SLA)","Compensation added before","Not Eligible / throttling speed","Waiting CST feedback","Contact from different account"]}]},{"id":"rj","ar":"Data Down RJ","en":"Customer Has No Landline · RJ11 Test","icon":"🌐","sub":"اختبار الكابل الأرضي","panels":[{"id":"r-case","ar":"الحالة","en":"1. Case","items":[{"id":"rc1","tone":"plain","ar":"في الـ Data Down Case والعميل ملوش تليفون أرضي، بتمشي في الخطوات دي قبل ما تعمل Run Self-test.","en":"Data Down + no landline: follow these steps first"}],"chips":["Data status: Down","Customer has Phone set: No"]},{"id":"r-cable","ar":"فصل الكابيل","en":"2. Cable Disconnection","items":[{"id":"rcb1","tone":"step","n":1,"ar":"وضّح للعميل إنه بيفصل كابل RJ11 من الـ DSL Port في الراوتر.","en":"Unplug RJ11 from the DSL port"},{"id":"rcb2","tone":"step","n":2,"ar":"يوصّله في الـ LAN Port، وتتأكد إن الكابل متوصل كويس.","en":"Plug it into a LAN port, seated well"}],"chips":["ADSL [1]","LAN1 [2]"]},{"id":"r-hold","ar":"Hold والاتصال بالأرضي","en":"3. Hold & Landline Call","items":[{"id":"rh1","tone":"plain","ar":"خد العميل Hold بعد ما تقولّه الـ Script، واتصل على الرقم الأرضي بتاعه.","en":"Hold the customer, then call the landline"}],"script":"حضرتك نظرًا لعدم وجود تليفون أرضي، هنعمل خطوة علشان نطمن إن الحرارة واصلة لخط حضرتك."},{"id":"r-back","ar":"رجّع الكابيل وافحص","en":"4. Reconnect & Check","items":[{"id":"rb1","tone":"plain","ar":"ارجع من الـ Hold ورجّع توصيل الكابل في الـ DSL Port بشكل طبيعي.","en":"End hold, replug into the DSL port"},{"id":"rb2","tone":"plain","ar":"اتأكد إذا كان لمبة الـ ADSL بقت Up ولا لسه Down.","en":"Check the ADSL LED: Up or Down"}],"chips":["Down ✕","Up ✓"]},{"id":"r-status","ar":"حسب حالة الخط","en":"5. Line Status","items":[{"id":"rs1","tone":"no","ar":"لو الخط لسه Down: صعّد مشكلة العميل بشكل عادي، واعمل SR Not Solved.","en":"Still Down: escalate, SR Not Solved"},{"id":"rs2","tone":"ok","ar":"لو الخط بقى Up: اتأكد إن العميل معندوش Instability عن طريق Run ASSIA Clear view، مع Last fix within 24 hours from now، ثم check result real time.","en":"Up: run ASSIA Clear view, last fix within 24h, check real time"},{"id":"rs3","tone":"warn","ar":"لو النتيجة Other Result أو Technical Dispatch: تابع مع العميل مشكلة الـ Instability.","en":"Other Result / Technical Dispatch: follow up instability"},{"id":"rs4","tone":"ok","ar":"لو No DSL Physical Layer: وضّح للعميل إن المشكلة انحلت بعد ما اتأكدنا إن الحرارة واصلة، واعمل SR Solved.","en":"No DSL Physical Layer: SR Solved"}]},{"id":"r-bss","ar":"BSS - SR","en":"6. BSS - SR","items":[{"id":"rbs1","tone":"plain","ar":"لو الخط اتصلح: Create · Solved after reconnect (RJ11) · Data Down · FBB Tech Problem · الحالة: الخط اتصلح.","en":"Solved after reconnect (RJ11)"},{"id":"rbs2","tone":"plain","ar":"لو الخط لسه Down: Create · Not Solved after reconnect (RJ11) · Data Down · FBB Tech Problem · الحالة: الخط لسه Down.","en":"Not Solved after reconnect (RJ11)"}]},{"id":"r-why","ar":"لو العميل سأل: ليه الخطوة دي؟","en":"Why this step","items":[{"id":"rw1","tone":"plain","ar":"قولّه إنها خطوة هتساعدنا نتأكد إن الحرارة واصلة لخط حضرتك، وإنه هيقدر يرجع الكابل مكانه بعدها.","en":"Reassure: it checks the line reaches you"}],"note":"سؤالهم غالبًا: إيه الفرق بين LAN Port و ADSL Port؟"}]}];</script><script>(function () {
-  var COLORS = { ivr: 'linear-gradient(135deg,#5b2a86,#8b2f9e)', adjust: 'linear-gradient(135deg,#e6007e,#ff5fa8)', rj: 'linear-gradient(135deg,#ff9f1a,#ffc800)' };
-  var MARKS = { ok: '✓', no: '✕', warn: '!', step: '', plain: '•' };
-  var st = { topic: null, panel: null, q: '', searching: false, menu: false, speaking: null, note: '' };
+{ id:'adj', icon:'📱', title:'WE Mobile Line Adjustment', sub:'الشروط · الصلاحية · الكوتة · الإنشاء · المراجعة · الـ SRs', panels:[
+ { id:'adj1', ar:'الشروط', en:'Conditions', items:[
+   {tone:'ok', ar:'باقة الـ FBB Active ومش Throttling', en:'FBB is Active, not throttled'},
+   {tone:'ok', ar:'الخط المتعوَّض لازم يكون Active', en:'Mobile line must be Active'},
+   {tone:'ok', ar:'باقات FMC تتعوض على الـ FMC Group', en:'FMC plans: adjust at FMC Group'},
+   {tone:'ok', ar:'الشات: أي رقم تحت الحساب المصرح', en:'Chat: any number on the account'},
+   {tone:'no', ar:'Voice Down بس: مفيش تعويض', en:'Voice Down only: no compensation'},
+   {tone:'no', ar:'ممنوع على Corporate One وخطوط Student', en:'Corporate One & Student: not allowed'} ] },
+ { id:'adj2', ar:'الصلاحية', en:'Validation', items:[
+   {tone:'step', n:1, ar:'مرة واحدة لكل Outage أو Ticket', en:'Once per Ticket or Outage'},
+   {tone:'step', n:2, ar:'مرتين في الشهر الميلادي', en:'Twice per calendar month (Postpaid: per Bill Cycle)'},
+   {tone:'step', n:3, ar:'اتأكد إنه ما اتضافش قبل كده', en:'Limit Query Transaction (mobile) / SRs (FBB)'},
+   {tone:'step', n:4, ar:'معندوش خط WE: يشتري خط (حوالي 81 جنيه)', en:'No WE line: buy one (~81 EGP)'},
+   {tone:'warn', ar:'لو رفض: Technical Concession', en:'If refused: Technical Concession'} ] },
+ { id:'adj3', ar:'الكوتة', en:'Compensation',
+   tiers:[
+     {gb:'5 GB', days:'3 days', who:'FL agent', range:'50 / 100 / 150 GB', plans:'WE Telephone 90 / 145'},
+     {gb:'10 GB', days:'7 days', who:'CLM', range:'200 – 500 GB', plans:'WE Telephone 230, Life Classic'},
+     {gb:'20 GB', days:'15 days', who:'CLM', range:'750 GB+', plans:'WE Life, sonic Annual, WE space'} ],
+   table:{ head:['Case','Quota','Validity'], rows:[['Outage < 24h','3 GB','2 days'],['Stability (TTS)','3 GB','2 days']] } },
+ { id:'adj4', ar:'الإنشاء', en:'Creation', items:[
+   {tone:'step', n:1, ar:'اكتب رقم الـ FBB ورقم الـ TKT في الوصف', en:'Add FBB number + TKT/Outage ID in Description'},
+   {tone:'step', n:2, ar:'من Type اختار WE Gold Free Internet', en:'Type: 1256583058|WE Gold Free Internet'},
+   {tone:'step', n:3, ar:'السبب: Zero SELT', en:'Disconnection by mistake'},
+   {tone:'step', n:4, ar:'الـ SLA بتاع CLM هو 15 دقيقة', en:'CLM request SLA: 15 min'} ] },
+ { id:'adj5', ar:'المراجعة', en:'Limit Query', path:['Account Receivable','Limit Query Transaction','Search by mobile number','Add date','Check type & reason'] },
+ { id:'adj6', ar:'الـ SRs', en:'SR Options', note:'FBB Non Tech Inquiry › Billing Adjustment-WE Line › Level 3',
+   chips:['Customer accept / refuse',"Customer don't have WE line",'Compensation added on new line','WE mobile line adjustment (within / after SLA)','Compensation added before','Not Eligible / throttling speed','Waiting CST feedback','Contact from different account'] } ] },
+
+{ id:'rj', icon:'🌐', title:'Data Down RJ', sub:'Customer Has No Landline – RJ11 Test', panels:[
+ { id:'rj1', ar:'الحالة', en:'1', items:[
+   {tone:'plain', ar:'في الـ Data Down Case والعميل ملوش تليفون أرضي، بنمشي في الخطوات دي قبل ما نعمل Run Self-test.'} ],
+   note:'اختار في السيستم:', chips:['Data status: Down','Customer has Phone set: No'] },
+ { id:'rj2', ar:'فصل الكابل', en:'2', items:[
+   {tone:'plain', ar:'وضّح للعميل إنه يفصل كابل RJ11 من الراوتر من DSL Port (1) ويوصله في LAN Port (2)، وتتأكد إن الكابل متوصل كويس.'} ],
+   chips:['ADSL [1]','LAN1 [2]','ADSL → LAN'] },
+ { id:'rj3', ar:'Hold والاتصال بالأرضي', en:'3', items:[
+   {tone:'plain', ar:'خُد العميل Hold بعد ما توضحله الـ Script، واتصل على الرقم الأرضي.'} ],
+   script:'حضرتك نظرًا لعدم وجود تليفون أرضي هنعمل خطوة علشان نطمن إن الحرارة واصلة لحضرتك.' },
+ { id:'rj4', ar:'رجّع الكابل وافحص', en:'4', items:[
+   {tone:'plain', ar:'ارجع من الـ Hold ورجّع توصيل الكابل في DSL Port بشكل طبيعي، وتأكد إذا كان الـ ADSL LED بقى:'} ],
+   chips:['Down','Up'] },
+ { id:'rj5', ar:'حسب حالة الخط', en:'5', items:[
+   {tone:'no', h:'Down ✗', ar:'الخط لسه Down: صعّد مشكلة العميل بشكل عادي، واعمل Not Solved SR.'},
+   {tone:'ok', h:'Up ✓', ar:'تأكد إن العميل معندوش أي Physical Instability عن طريق Run ASSIA Clear view مع Last fix within 24 hours from now ثم check result real time.'},
+   {tone:'warn', h:'Other Result أو Technical Dispatch', ar:'تابع مع العميل (Instability).'},
+   {tone:'ok', h:'No DSL Physical Layer', ar:'وضّح للعميل إن المشكلة انحلت بعد ما اتأكدنا إن الحرارة واصلة، واعمل SR Solved.'} ] },
+ { id:'rj6', ar:'BSS – SR', en:'6',
+   table:{ head:['الحالة','level 1','level 2','level 3','Action'], rows:[
+     ['الخط اشتغل','FBB Tech Problem','Data Down','Solved after reconnect (RJ11)','Create'],
+     ['الخط لسه Down','FBB Tech Problem','Data Down','Not Solved after reconnect (RJ11)','Create'] ] } },
+ { id:'rj7', ar:'لو العميل سأل: ليه الخطوة دي؟', en:'7', items:[
+   {tone:'plain', ar:'وضّحله إنها خطوة هتساعدنا نتأكد إن الحرارة واصلة لخط حضرتك.'} ],
+   note:'(سؤاله: إيه علاقة ADSL Port بـ LAN Port؟)' } ] },
+
+{ id:'cons', icon:'📊', title:'Consumption', sub:'شرح الاستهلاك للعميل في 4 خطوات', panels:[
+ { id:'cons1', ar:'الخطوات', en:'Consumption', items:[
+   {tone:'step', n:1, ar:'أنا حابب أوضح لحضرتك إن الاستهلاك بيكون مرتبط بعدد التطبيقات اللي بتشتغل على الشبكة، وكمان بعدد الأجهزة المتوصلة بالإنترنت في البيت. ووارد جدًا يكون فيه سبب مش واضح بيزود الاستهلاك، وده هنعرفه حالا، محتاج أعرف من حضرتك كام جهاز متوصل حاليًا؟'},
+   {tone:'step', n:2, ar:'واضح قدامي إن أعلى استهلاك لحضرتك كان على تطبيق..... فهشرح لحضرتك دلوقتي ليه التطبيق ده بيستهلك كتير، وإيه الخطوات اللي ممكن تقلل الاستهلاك ودي نفس الخطوات اللي أنا بنفّذها عندي في البيت.'},
+   {tone:'step', n:3, ar:'وكمان في نقطة مهمة جدًا ممكن تساعد حضرتك، وهي إن تطبيق WE APP بيعرض لك استهلاكك بشكل أسبوعي، وبيوضح كمان إيه أكتر حاجة بتأثر على الباقة عندك. وده هيسهّل عليك تتابع الاستهلاك أول بأول وتقدر من خلاله تتحكم في استهلاكك بسهولة'},
+   {tone:'step', n:4, ar:'وطبعا لو العميل لسه عنده استفسارات هنتابع عن طريق الـ Query CDR and Usage tool'} ] } ] },
+
+{ id:'visits', icon:'🛠️', title:'Technical Visits', sub:'لو العميل محتاج زيارة فنية · إمتى بنعرضها؟', panels:[
+ { id:'v1', ar:'إمتى بنعرض الزيارة؟ 4 حالات', en:'Cases', items:[
+   {tone:'step', n:1, h:'Configure', ar:'CPE / Access Point / Repeater / Wireless / Static IPs لعملاء الـ Option Pack لو العميل رفض أو مش قادر يعمل الـ Troubleshooting'},
+   {tone:'step', n:2, h:'Test CPE', ar:'نعرض Test CPE ما عدا حالة Physical Instability contradiction'},
+   {tone:'step', n:3, h:'Wireless', ar:'• Coverage Issues\n• العميل عاوز يعرف الـ Repeater هيحل ولا لا\n• تركيب Repeater في أنسب مكان\n• No WIFI / No WLAN / No internet وبعد كل الخطوات محتاج زيارة CSO'},
+   {tone:'step', n:4, h:'حالة استثنائية', ar:'حالة logical انصعدت للـ NOC ومالقوش مشكلة، والعميل عمل كل الـ Troubleshooting وطلب زيارة'} ] },
+ { id:'v2', ar:'تنبيهات', en:'Alerts', items:[
+   {tone:'warn', ar:'عرض الـ Test CPE على حسب المشكلة الفنية، وكل خطوات الـ Troubleshooting تتعمل وتتكتب في التيكيت'},
+   {tone:'no', ar:'ممنوع نعرض زيارة لو العميل في آخر أيام 4 قبل تجديد باقة الـ FBB'} ] },
+ { id:'v3', ar:'تفاصيل الزيارة', en:'Visit details', items:[
+   {tone:'plain', h:'طريقة التواصل', ar:'Phone call'},
+   {tone:'plain', h:'المصاريف', ar:'300 L.E بدون ضريبة\n342 L.E بالضريبة، على الفاتورة الشهرية'},
+   {tone:'plain', h:'SLA', ar:'القاهرة والإسكندرية: يوم واحد\nباقي الجمهورية: 5 أيام عمل'},
+   {tone:'warn', h:'لو حصل تأخير', ar:'نبلّغ العميل بـ 1 Day SLA ونفتح Delay Ticket'} ] },
+ { id:'v4', ar:'ملاحظات مهمة', en:'Notes', items:[
+   {tone:'plain', ar:'نبلّغ العميل إن الزيارة لفحص المشاكل الـ logical بس، ومش هيتفحص أي أسلاك داخلية'},
+   {tone:'no', ar:'ممنوع سحب التيكيت من الـ Visits Pool إلا لو العميل مش محتاج الزيارة أو المشكلة اتحلّت والتيكيت لازم يتقفل'},
+   {tone:'warn', ar:'إجباري تكتب سبب الزيارة الفنية قبل تصعيد التيكيت'},
+   {tone:'no', h:'معلومة داخلية، ما تتقالش للعميل', ar:'لو المشكلة من العميل هيدفع مصاريف الزيارة، ولو من WE الزيارة مجانًا، وبيتحدد من فريق الـ Field Support'} ],
+   note:'Ref / wiki tech - front line - visits - technical Visits' } ] },
+
+{ id:'ccfu', icon:'🎧', title:'CC Follow Up', sub:'لو العميل بيتابع على شكوى موجودة في قسم المتابعة', panels:[
+ { id:'c1', ar:'الحالة', en:'Case', items:[
+   {tone:'plain', ar:'لو العميل بيتابع على شكوى موجودة في قسم المتابعة وعنده مشكلة فنية: هنمشي نورمال ترلشووت علي التيكت ميكر', en:'Normal Troubleshoot'} ] },
+ { id:'c2', ar:'لو وصلت للتصعيد: هنعمل 4 سيستم اكشن', en:'Escalation', items:[
+   {tone:'step', n:1, h:'TTS', ar:'هنأيدت الترلشووت اللي مشناها في التيكت علي TTS'},
+   {tone:'step', n:2, h:'IR TTS case', ar:'هنكريت IR TTS case بنوع المشكلة اللي تعاملنا معاها'},
+   {tone:'step', n:3, h:'WE Mobile', ar:'هنعرض وي موبايل (لو العميل متعوضش علي التيكت قبل كدا ولازم يكون عدت 24 ساعة من أول تصعيد)'},
+   {tone:'step', n:4, h:'SR', ar:'هنعمل Sr'} ] },
+ { id:'c3', ar:'تفاصيل الـ SR', en:'SR details', items:[
+   {tone:'ok', h:'لو نفس المشكلة · One SR', ar:'هنكريت one Sr\nCase → Follow up → Re escalation'},
+   {tone:'warn', h:'لو مشكلة مختلفة · Two SR', ar:'الأولى (SR 1): Open case → Solved، As per close code\nالتانية (SR 2): New case → Needs to be escalated'} ] } ] },
+
+{ id:'disp', icon:'🚚', title:'Installation visit Dispatch', sub:'5 أيام · لسه في الـ5 ايام / عدت 5 ايام', panels:[
+ { id:'d1', ar:'5 أيام', en:'Installation visit Dispatch', items:[
+   {tone:'ok', h:'لسه في الـ5 ايام', ar:'فولو اب within SLA'},
+   {tone:'warn', h:'عدت 5 ايام', ar:'شوف: مفيش Error ولا فيه Error ؟'} ] },
+ { id:'d2', ar:'مفيش Error', en:'معمولّه ديلاي ؟', items:[
+   {tone:'no', h:'مش معمول', ar:'اعمله ديلاي FO-Delay 4 ساعات'},
+   {tone:'ok', h:'معمول ديلاي · مكتوب فيه مدة · المدة معدتش', ar:'اديله المدة اللي فيها واعمل فولو اب افتر'},
+   {tone:'warn', h:'معمول ديلاي · مكتوب فيه مدة · المدة بتاعتها عدت', ar:'دور على sr اسمها FO Fiber Delay SLA update'},
+   {tone:'warn', h:'معمول ديلاي · مش مكتوب فيها مدة', ar:'دور على sr اسمها FO Fiber Delay SLA update'},
+   {tone:'ok', h:'FO Fiber Delay SLA update · لقيتها · المدة اللي فيها معدتش', ar:'اديله المدة اللي فيها واعمل فولو اب افتر'},
+   {tone:'warn', h:'FO Fiber Delay SLA update · لقيتها · المدة اللي فيها عدت', ar:'اعمله ديلاي اسمها FO-Fiber - Delay'},
+   {tone:'no', h:'FO Fiber Delay SLA update · ملقيتهاش', ar:'اديله 24 ساعة واعمل فولو اب افتر'} ] },
+ { id:'d3', ar:'فيه Error ؟', en:'Errors', items:[
+   {tone:'plain', h:'No Free Active Ports', ar:'هيتم التركيب في اقرب وقت\nSR: No Free Active Port'},
+   {tone:'warn', h:'voice installation failed Box-passive cabinet\nThe Request is Invalid Place Undefined In WFM\nOutage Tool Down\nGet Line Info Failed', ar:'لو الخط التركيب عدت الـ5 ايام هتعمل الديلاي Fo Dealy 4 ساعات'},
+   {tone:'plain', h:'Unreachable', ar:'هنقفل الشكوى ADF كلوز كود 37'},
+   {tone:'plain', h:'Need Address Modification', ar:'هنراجع العنوان اللي عندنا في check availablity مع العميل\nنفس العنوان: هنقفل الشكوى ADF كود 39 ونديله 5 ايام\nمختلف: هنقفل الشكوى ADF كود 36 ونوجه العميل للفرع'},
+   {tone:'plain', h:'Major Fault', ar:'في OM فيها مده هيلغه بيها\nمفيش في OM مده هديله 3 ايام'},
+   {tone:'plain', h:'Refused the visit / Customer not available for visit', ar:'هنقفل الشكوى ADF بكلوز 53'},
+   {tone:'plain', h:'Need Change Customer Category', ar:'هنقول للعميل ان خطه انضاف على قنه غلط ونوديه على الفرع بالاوراق المطلوبه للتقديم\nوافق: هنقفل الشكوى ADF كود 63\nرفض: هنقفل الشكوى ADF بكود 61'} ] } ] }
+];
+
+(function () {
+  var BG = ['linear-gradient(135deg,#2a1240,#5b2a86)', 'linear-gradient(135deg,#5b2a86,#e6007e)', 'linear-gradient(135deg,#e6007e,#a3005a)', 'linear-gradient(135deg,#ffc800,#ffdf5e)'];
+  var MARKS = { ok: '✓', no: '✕', warn: '!', plain: '•' };
+  var st = { topic: null, panel: null, q: '', searching: false, menu: false, index: false, speaking: null, note: '' };
   var root = document.getElementById('app');
+  var texts = {}, uid = 0;
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function nl(s) { return esc(s).replace(/\n/g, '<br>'); }
   function findT(id) { for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].id === id) return TOPICS[i]; return null; }
   function findP(t, id) { for (var i = 0; i < t.panels.length; i++) if (t.panels[i].id === id) return t.panels[i]; return null; }
-  function ink(id) { return id === 'rj' ? '#2a1240' : '#fff'; }
-  var texts = {};
+  function idx(t) { return TOPICS.indexOf(t); }
+  function ink(i) { return i % 4 === 3 ? '#2a1240' : '#fff'; }
   function say(id) {
     var synth = window.speechSynthesis;
     if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { st.note = 'المتصفح ده مش بيدعم القراءة الصوتية.'; render(); return; }
@@ -172,42 +318,56 @@ body { background: #f6f1fa; font-family: "KMR Melange Grotesk", -apple-system, "
   }
   function stop() { try { window.speechSynthesis.cancel(); } catch (e) {} st.speaking = null; }
   function btn(id) { return '<button type="button" class="we-say' + (st.speaking === id ? ' is-on' : '') + '" data-say="' + esc(id) + '" aria-label="اقرأ بالصوت">' + (st.speaking === id ? '⏹' : '🔊') + '</button>'; }
-  function item(i) {
-    texts[i.id] = i.ar;
-    return '<div class="we-item we-item-' + i.tone + '"><span class="we-mark">' + (i.tone === 'step' ? i.n : MARKS[i.tone]) + '</span><span class="we-item-body"><span class="we-item-ar">' + esc(i.ar) + '</span>' + (i.en ? '<span class="we-item-en" dir="ltr">' + esc(i.en) + '</span>' : '') + '</span>' + btn(i.id) + '</div>';
+  function item(i, key) {
+    var id = 'i' + (key || '') + (uid++);
+    texts[id] = (i.h ? i.h + '. ' : '') + i.ar;
+    var mark = i.tone === 'step' ? (i.n || '') : MARKS[i.tone];
+    return '<div class="we-item we-item-' + i.tone + '"><span class="we-mark">' + mark + '</span><span class="we-item-body">' +
+      (i.h ? '<span class="we-item-h" dir="auto">' + nl(i.h) + '</span>' : '') +
+      '<span class="we-item-ar">' + nl(i.ar) + '</span>' + (i.en ? '<span class="we-item-en" dir="ltr">' + esc(i.en) + '</span>' : '') + '</span>' + btn(id) + '</div>';
   }
   function panelHtml(t, p) {
-    var h = '<section class="we-panel"><h3 class="we-panel-h" style="background:' + COLORS[t.id] + ';color:' + ink(t.id) + '"><span class="we-panel-ar">' + esc(t.ar) + '</span><span class="we-panel-en" dir="ltr">' + esc(p.en) + '</span></h3>';
+    var n = idx(t), h = '<section class="we-panel"><h3 class="we-panel-h" style="background:' + BG[n % 4] + ';color:' + ink(n) + '"><span class="we-panel-ar">' + esc(p.ar) + '</span>' + (p.en && !/^\d+$/.test(p.en) ? '<span class="we-panel-en" dir="ltr">' + esc(p.en) + '</span>' : '') + '</h3>';
     if (p.path) h += '<ol class="we-path">' + p.path.map(function (s) { return '<li dir="ltr">' + esc(s) + '</li>'; }).join('') + '</ol>';
-    if (p.chips) h += '<div class="we-chips">' + p.chips.map(function (c) { return '<span class="we-chip" dir="' + (/[A-Za-z]/.test(c) ? 'ltr' : 'rtl') + '">' + esc(c) + '</span>'; }).join('') + '</div>';
-    if (p.script) { texts[p.id + '-s'] = p.script; h += '<div class="we-script"><div class="we-script-t">Script للعميل</div><p>' + esc(p.script) + '</p>' + btn(p.id + '-s') + '</div>'; }
-    if (p.tiers) h += '<div class="we-tiers">' + p.tiers.map(function (t2) { texts[t2.gb] = t2.gb + '، ' + t2.days + '، ' + t2.who + '، ' + t2.range; return '<div class="we-tier"><div class="we-tier-top"><span class="we-tier-gb">' + esc(t2.gb) + '</span><span class="we-tier-days">' + esc(t2.days) + '</span>' + btn(t2.gb) + '</div><div class="we-tier-who" dir="ltr">' + esc(t2.who) + '</div><div class="we-tier-range">' + esc(t2.range) + '</div><div class="we-tier-plans" dir="ltr">' + esc(t2.plans) + '</div></div>'; }).join('') + '</div>';
+    if (p.tiers) h += '<div class="we-tiers">' + p.tiers.map(function (t2) { var id = 't' + (uid++); texts[id] = t2.gb + '، ' + t2.days + '، ' + t2.who + '، ' + t2.range; return '<div class="we-tier"><div class="we-tier-top"><span class="we-tier-gb">' + esc(t2.gb) + '</span><span class="we-tier-days">' + esc(t2.days) + '</span>' + btn(id) + '</div><div class="we-tier-who" dir="ltr">' + esc(t2.who) + '</div><div class="we-tier-range" dir="ltr">' + esc(t2.range) + '</div><div class="we-tier-plans" dir="ltr">' + esc(t2.plans) + '</div></div>'; }).join('') + '</div>';
+    if (p.items) h += '<div class="we-items">' + p.items.map(function (i) { return item(i, p.id); }).join('') + '</div>';
+    if (p.script) { var sid = 's' + (uid++); texts[sid] = p.script; h += '<div class="we-script"><div class="we-script-t">Script للعميل</div><p>' + esc(p.script) + '</p>' + btn(sid) + '</div>'; }
     if (p.table) {
-      var two = p.table.head.length === 2 ? ' we-tr-2' : '';
+      var c = p.table.head.length, two = c === 2 ? ' we-tr-2' : c === 3 ? ' we-tr-3' : '';
       h += '<div class="we-table"><div class="we-tr we-th' + two + '">' + p.table.head.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
-        p.table.rows.map(function (r) { return '<div class="we-tr' + two + '">' + r.map(function (c, i) { return '<span dir="' + (i === 0 ? 'rtl' : 'ltr') + '">' + esc(c) + '</span>'; }).join('') + '</div>'; }).join('') + '</div>';
+        p.table.rows.map(function (r) { return '<div class="we-tr' + two + '">' + r.map(function (x, i) { return '<span dir="auto">' + esc(x) + '</span>'; }).join('') + '</div>'; }).join('') + '</div>';
     }
-    if (p.items.length) h += '<div class="we-items">' + p.items.map(item).join('') + '</div>';
-    if (p.note) h += '<p class="we-note">' + esc(p.note) + '</p>';
+    if (p.chips) h += '<div class="we-chips">' + p.chips.map(function (c) { return '<span class="we-chip" dir="auto">' + esc(c) + '</span>'; }).join('') + '</div>';
+    if (p.note) h += '<p class="we-note" dir="auto">' + esc(p.note) + '</p>';
     return h + '</section>';
+  }
+  function plain(p) {
+    var s = [p.ar, p.en, p.note, p.script, (p.path || []).join(' '), (p.chips || []).join(' ')];
+    (p.items || []).forEach(function (i) { s.push(i.h, i.ar, i.en); });
+    (p.tiers || []).forEach(function (t) { s.push(t.gb, t.days, t.who, t.range, t.plans); });
+    if (p.table) { s.push(p.table.head.join(' ')); p.table.rows.forEach(function (r) { s.push(r.join(' ')); }); }
+    return s.filter(Boolean).join(' ').toLowerCase();
   }
   function render() {
     var t = st.topic ? findT(st.topic) : null, p = t && st.panel ? findP(t, st.panel) : null, q = st.q.trim();
-    var atHome = !t && !q;
-    var title = q ? 'نتائج البحث' : p ? p.ar : t ? t.ar : '';
+    var atHome = !t && !q && !st.index;
+    var title = q ? 'نتائج البحث' : st.index ? 'الفهرس' : p ? p.ar : t ? t.title : '';
     var h = '<header class="we-head"><h1>Team Sayed elgebaly</h1></header><div class="we-bar"><button type="button" class="we-btn" data-act="menu" aria-label="المنيو">☰</button>' +
       (atHome ? '' : '<button type="button" class="we-btn" data-act="back" aria-label="رجوع">→</button>') +
-      '<span class="we-bar-t">' + esc(title) + '</span><button type="button" class="we-btn" data-act="search" aria-label="بحث">🔍</button></div>';
-    if (st.menu) h += '<nav class="we-menu"><button type="button" class="we-menu-i" data-act="home">🏠 كل الأدوات</button>' + TOPICS.map(function (x) { return '<button type="button" class="we-menu-i' + (x.id === st.topic ? ' is-on' : '') + '" data-topic="' + x.id + '">' + x.icon + ' ' + esc(x.ar) + '</button>'; }).join('') + '</nav>';
+      '<span class="we-bar-t" dir="auto">' + esc(title) + '</span><button type="button" class="we-btn" data-act="index" aria-label="الفهرس">📑</button><button type="button" class="we-btn" data-act="search" aria-label="بحث">🔍</button></div>';
+    if (st.menu) h += '<nav class="we-menu"><button type="button" class="we-menu-i" data-act="home">🏠 الرئيسية</button>' + TOPICS.map(function (x) { return '<button type="button" class="we-menu-i' + (x.id === st.topic ? ' is-on' : '') + '" data-topic="' + x.id + '" dir="ltr">' + x.icon + ' ' + esc(x.title) + '</button>'; }).join('') + '</nav>';
     if (st.searching || q) h += '<input id="q" class="we-input" type="search" value="' + esc(st.q) + '" placeholder="دوّر على كلمة...">';
     if (q) {
-      var needle = q.toLowerCase(), hits = '', n = 0;
-      TOPICS.forEach(function (tt) { tt.panels.forEach(function (pp) { pp.items.forEach(function (i) { if ((i.ar + ' ' + (i.en || '')).toLowerCase().indexOf(needle) > -1) { n++; hits += '<div class="we-hit"><span class="we-hit-sec">' + esc(tt.ar) + ' · ' + esc(pp.ar) + '</span>' + item(i) + '</div>'; } }); }); });
+      var needle = q.toLowerCase(), n = 0, hits = '';
+      TOPICS.forEach(function (tt) { tt.panels.forEach(function (pp) { if (plain(pp).indexOf(needle) > -1 || tt.title.toLowerCase().indexOf(needle) > -1) { n++; hits += '<button type="button" class="we-hit" data-topic="' + tt.id + '" data-panel="' + pp.id + '"><span class="we-hit-sec" dir="auto">' + tt.icon + ' ' + esc(tt.title) + ' › ' + esc(pp.ar) + '</span><span class="we-hit-txt" dir="auto">' + esc(snip(pp, needle)) + '</span></button>'; } }); });
       h += '<div>' + (n ? hits : '<p class="we-empty">مفيش نتائج للكلمة دي. جرّب كلمة تانية.</p>') + '</div>';
+    } else if (st.index) {
+      h += '<div class="we-index">' + TOPICS.map(function (x, i) { return '<div class="we-ix"><button type="button" class="we-ix-t" style="background:' + BG[i % 4] + ';color:' + ink(i) + '" data-topic="' + x.id + '" dir="ltr">' + x.icon + ' ' + esc(x.title) + '</button>' + (x.panels.length > 1 ? x.panels.map(function (pp) { return '<button type="button" class="we-ix-s" data-topic="' + x.id + '" data-panel="' + pp.id + '">' + esc(pp.ar) + '</button>'; }).join('') : '') + '</div>'; }).join('') + '</div>';
     } else if (!t) {
-      h += '<div class="we-grid">' + TOPICS.map(function (x) { return '<button type="button" class="we-tile" style="background:' + COLORS[x.id] + ';color:' + ink(x.id) + '" data-topic="' + x.id + '"><span class="we-tile-icon">' + x.icon + '</span><span class="we-tile-ar">' + esc(x.ar) + '</span><span class="we-tile-en" dir="ltr">' + esc(x.en) + '</span></button>'; }).join('') + '</div>';
+      h += '<div class="we-grid">' + TOPICS.map(function (x, i) { return '<button type="button" class="we-tile" style="background:' + BG[i % 4] + ';color:' + ink(i) + '" data-topic="' + x.id + '"><span class="we-tile-icon">' + x.icon + '</span><span class="we-tile-en" dir="ltr">' + esc(x.title) + '</span><span class="we-tile-ar" dir="auto">' + esc(x.sub) + '</span></button>'; }).join('') + '</div>';
     } else if (!p) {
-      h += '<div class="we-grid">' + t.panels.map(function (pp, i) { return '<button type="button" class="we-tile we-tile-s" style="background:' + COLORS[t.id] + ';color:' + ink(t.id) + '" data-panel="' + pp.id + '"><span class="we-tile-n">' + (i + 1) + '</span><span class="we-tile-ar">' + esc(pp.ar) + '</span><span class="we-tile-en" dir="ltr">' + esc(pp.en) + '</span></button>'; }).join('') + '</div>';
+      var k = idx(t);
+      h += '<p class="we-sub" dir="auto">' + esc(t.sub) + '</p><div class="we-grid">' + t.panels.map(function (pp, i) { return '<button type="button" class="we-tile we-tile-s" style="background:' + BG[k % 4] + ';color:' + ink(k) + '" data-panel="' + pp.id + '"><span class="we-tile-n">' + (i + 1) + '</span><span class="we-tile-ar" dir="auto">' + esc(pp.ar) + '</span>' + (pp.en && !/^\d+$/.test(pp.en) ? '<span class="we-tile-en" dir="ltr">' + esc(pp.en) + '</span>' : '') + '</button>'; }).join('') + '</div>';
     } else h += panelHtml(t, p);
     if (st.note) h += '<p class="we-note">' + esc(st.note) + '</p>';
     var focus = document.activeElement && document.activeElement.id === 'q';
@@ -215,20 +375,25 @@ body { background: #f6f1fa; font-family: "KMR Melange Grotesk", -apple-system, "
     var qi = document.getElementById('q');
     if (qi && (focus || st.searching)) { qi.focus(); var l = qi.value.length; try { qi.setSelectionRange(l, l); } catch (e) {} }
   }
-  function openTopic(id) { stop(); st.menu = false; st.searching = false; st.q = ''; st.topic = id; var t = findT(id); st.panel = t.panels.length === 1 ? t.panels[0].id : null; render(); window.scrollTo(0, 0); }
+  function snip(p, needle) {
+    var s = plain(p), i = s.indexOf(needle); if (i < 0) return p.en || '';
+    return '…' + s.slice(Math.max(0, i - 30), i + 60) + '…';
+  }
+  function open(tid, pid) { stop(); st.menu = false; st.searching = false; st.index = false; st.q = ''; st.topic = tid; var t = findT(tid); st.panel = pid || (t.panels.length === 1 ? t.panels[0].id : null); render(); window.scrollTo(0, 0); }
   root.addEventListener('click', function (e) {
     var el = e.target.closest('[data-act],[data-topic],[data-panel],[data-say]'); if (!el) return;
     if (el.hasAttribute('data-say')) return say(el.getAttribute('data-say'));
-    if (el.hasAttribute('data-topic')) return openTopic(el.getAttribute('data-topic'));
+    if (el.hasAttribute('data-topic')) return open(el.getAttribute('data-topic'), el.getAttribute('data-panel'));
     if (el.hasAttribute('data-panel')) { stop(); st.panel = el.getAttribute('data-panel'); render(); window.scrollTo(0, 0); return; }
     var a = el.getAttribute('data-act');
     if (a === 'menu') { st.menu = !st.menu; render(); }
-    else if (a === 'search') { st.searching = !st.searching; if (!st.searching) st.q = ''; st.menu = false; render(); }
-    else if (a === 'home') { stop(); st.menu = false; st.searching = false; st.q = ''; st.topic = null; st.panel = null; render(); }
+    else if (a === 'index') { stop(); st.index = !st.index; st.menu = false; st.searching = false; st.q = ''; render(); window.scrollTo(0, 0); }
+    else if (a === 'search') { st.searching = !st.searching; if (!st.searching) st.q = ''; st.menu = false; st.index = false; render(); }
+    else if (a === 'home') { stop(); st.menu = false; st.searching = false; st.index = false; st.q = ''; st.topic = null; st.panel = null; render(); }
     else if (a === 'back') {
-      stop();
-      var t = st.topic ? findT(st.topic) : null;
+      stop(); var t = st.topic ? findT(st.topic) : null;
       if (st.q.trim() || st.searching) { st.searching = false; st.q = ''; }
+      else if (st.index) st.index = false;
       else if (st.panel && t && t.panels.length > 1) st.panel = null;
       else { st.topic = null; st.panel = null; }
       render();
