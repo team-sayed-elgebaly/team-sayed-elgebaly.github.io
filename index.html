@@ -166,6 +166,14 @@ body { background: #f6f1fa; font-family: "KMR Melange Grotesk", -apple-system, "
 .we-tr span{overflow-wrap:anywhere}
 .we-head{padding:14px 0 0;text-align:center}.we-head h1{margin:0;font-size:24px;font-weight:900;color:#5b2a86;letter-spacing:.3px}
 .we-cards{display:grid;gap:10px;padding:8px}.we-card{background:#faf7fd;border:1px solid #e7dcf3;border-radius:14px;padding:6px 12px}.we-card-r{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #eee3f7}.we-card-r:last-child{border:0}.we-card-k{color:#e6007e;font-weight:800;font-size:14px;flex:none}.we-card-v{font-weight:700;text-align:end}
+
+.we-home{grid-template-columns:repeat(3,1fr);gap:8px}
+.we-home .we-tile{min-height:116px;padding:8px 6px;border-radius:14px;align-items:center;justify-content:flex-start;text-align:center;gap:3px;box-shadow:0 3px 8px rgba(91,42,134,.2)}
+.we-home .we-tile-icon{font-size:26px;margin-top:2px}
+.we-home .we-tile-en{font-size:12.5px;line-height:1.2;text-align:center}
+.we-home .we-tile-ar{font-size:10px;line-height:1.3;text-align:center;font-weight:600}
+.we-tile-s{min-height:84px;padding:10px;border-radius:14px}
+@media (min-width:700px){.we-home{grid-template-columns:repeat(4,1fr)}}
 </style></head><body><div id="app"></div><script>var TOPICS = [
 { id:'ivr', icon:'📞', title:'IVR Menu', sub:'ارقام التحويل للأقسام التانية', panels:[
  { id:'ivr1', ar:'ارقام التحويل للأقسام التانية', en:'IVR Menu', note:'اختار القسم المناسب .. وهنوصلك في أسرع وقت',
@@ -370,7 +378,7 @@ body { background: #f6f1fa; font-family: "KMR Melange Grotesk", -apple-system, "
     } else if (st.index) {
       h += '<div class="we-index">' + TOPICS.map(function (x, i) { return '<div class="we-ix"><button type="button" class="we-ix-t" style="background:' + BG[i % 4] + ';color:' + ink(i) + '" data-topic="' + x.id + '" dir="ltr">' + x.icon + ' ' + esc(x.title) + '</button>' + (x.panels.length > 1 ? x.panels.map(function (pp) { return '<button type="button" class="we-ix-s" data-topic="' + x.id + '" data-panel="' + pp.id + '">' + esc(pp.ar) + '</button>'; }).join('') : '') + '</div>'; }).join('') + '</div>';
     } else if (!t) {
-      h += '<div class="we-grid">' + TOPICS.map(function (x, i) { return '<button type="button" class="we-tile" style="background:' + BG[i % 4] + ';color:' + ink(i) + '" data-topic="' + x.id + '"><span class="we-tile-icon">' + x.icon + '</span><span class="we-tile-en" dir="ltr">' + esc(x.title) + '</span><span class="we-tile-ar" dir="auto">' + esc(x.sub) + '</span></button>'; }).join('') + '</div>';
+      h += '<div class="we-grid we-home">' + TOPICS.map(function (x, i) { return '<button type="button" class="we-tile" style="background:' + BG[i % 4] + ';color:' + ink(i) + '" data-topic="' + x.id + '"><span class="we-tile-icon">' + x.icon + '</span><span class="we-tile-en" dir="ltr">' + esc(x.title) + '</span><span class="we-tile-ar" dir="auto">' + esc(x.sub) + '</span></button>'; }).join('') + '</div>';
     } else if (!p) {
       var k = idx(t);
       h += '<p class="we-sub" dir="auto">' + esc(t.sub) + '</p><div class="we-grid">' + t.panels.map(function (pp, i) { return '<button type="button" class="we-tile we-tile-s" style="background:' + BG[k % 4] + ';color:' + ink(k) + '" data-panel="' + pp.id + '"><span class="we-tile-n">' + (i + 1) + '</span><span class="we-tile-ar" dir="auto">' + esc(pp.ar) + '</span>' + (pp.en && !/^\d+$/.test(pp.en) ? '<span class="we-tile-en" dir="ltr">' + esc(pp.en) + '</span>' : '') + '</button>'; }).join('') + '</div>';
