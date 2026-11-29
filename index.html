@@ -196,6 +196,34 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 .we-panel{background:#fff;border-radius:18px;overflow:hidden}
 #app{padding:0 12px 24px}
 .we-empty{color:#f3e6ff}
+
+/* typography polish */
+.we-panel{box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.we-panel-h{padding:16px 18px;letter-spacing:.2px}
+.we-panel-ar{font-size:19px;font-weight:800}
+.we-panel-en{font-size:12px;letter-spacing:.6px;opacity:.85}
+.we-items{padding:6px 14px 10px}
+.we-item{gap:12px;padding:15px 0;border-block-end:1px solid #efe7f8}
+.we-mark{width:28px;height:28px;font-size:13px;font-weight:800}
+.we-item-h{font-size:12px;font-weight:800;letter-spacing:.5px;color:#e6007e;margin-bottom:3px}
+.we-item-ar{font-size:17px;line-height:1.85;color:#241236;font-weight:500}
+.we-item-en{font-size:13px;line-height:1.55;color:#7a6890;margin-top:4px;letter-spacing:.1px}
+.we-script{padding:14px;margin:6px 14px 12px;background:#fbf4ff;border:1px solid #e6cdf5;border-inline-start:4px solid #e6007e;border-style:solid solid solid solid}
+.we-script-t{font-size:11px;color:#e6007e}
+.we-script p{font-size:16.5px}
+.we-tier{border-top:3px solid #ffc800}
+.we-tier-gb{font-size:22px}
+.we-chip{font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:#f3e9fb;border:1px solid #e3d0f3}
+.we-chips{padding:12px 14px 6px;gap:8px}
+.we-note{font-size:13.5px;line-height:1.7;margin:8px 14px 14px;padding-top:10px;border-top:1px dashed #e3d0f3}
+.we-th{letter-spacing:.3px;font-size:13px}
+.we-table{margin:8px 12px 12px;border-radius:12px;overflow:hidden;border:1px solid #ece2f6}
+.we-path{margin:12px 14px}
+.we-sub{font-size:15px;font-weight:600;margin:4px 0 14px}
+.we-bar-t{font-size:16px;letter-spacing:.2px}
+.we-hit-txt{line-height:1.6}
+
+.we-tier-gb,.we-tier-days{direction:ltr;unicode-bidi:isolate}
 </style></head><body><div id="app"></div><script>var TOPICS = [
 { id:'ivr', icon:'📞', title:'IVR Menu', sub:'ارقام التحويل للأقسام التانية', panels:[
  { id:'ivr1', ar:'ارقام التحويل للأقسام التانية', en:'IVR Menu', note:'اختار القسم المناسب .. وهنوصلك في أسرع وقت',
@@ -342,18 +370,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
   function findP(t, id) { for (var i = 0; i < t.panels.length; i++) if (t.panels[i].id === id) return t.panels[i]; return null; }
   function idx(t) { return TOPICS.indexOf(t); }
   function ink(i) { return i % 4 === 3 ? '#2a1240' : '#fff'; }
-  function say(id) {
-    var synth = window.speechSynthesis;
-    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { st.note = 'المتصفح ده مش بيدعم القراءة الصوتية.'; render(); return; }
-    synth.cancel();
-    if (st.speaking === id) { st.speaking = null; render(); return; }
-    var u = new SpeechSynthesisUtterance(texts[id]);
-    u.lang = 'ar-EG'; u.rate = 0.95;
-    u.onend = u.onerror = function () { st.speaking = null; render(); };
-    synth.speak(u); st.speaking = id; st.note = ''; render();
-  }
-  function stop() { try { window.speechSynthesis.cancel(); } catch (e) {} st.speaking = null; }
-  function btn(id) { return '<button type="button" class="we-say' + (st.speaking === id ? ' is-on' : '') + '" data-say="' + esc(id) + '" aria-label="اقرأ بالصوت">' + (st.speaking === id ? '⏹' : '🔊') + '</button>'; }
+  function stop() {}
+  function btn() { return ''; }
   function item(i, key) {
     var id = 'i' + (key || '') + (uid++);
     texts[id] = (i.h ? i.h + '. ' : '') + i.ar;
@@ -419,8 +437,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
   }
   function open(tid, pid) { stop(); st.menu = false; st.searching = false; st.index = false; st.q = ''; st.topic = tid; var t = findT(tid); st.panel = pid || (t.panels.length === 1 ? t.panels[0].id : null); render(); window.scrollTo(0, 0); }
   root.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-act],[data-topic],[data-panel],[data-say]'); if (!el) return;
-    if (el.hasAttribute('data-say')) return say(el.getAttribute('data-say'));
+    var el = e.target.closest('[data-act],[data-topic],[data-panel]'); if (!el) return;
     if (el.hasAttribute('data-topic')) return open(el.getAttribute('data-topic'), el.getAttribute('data-panel'));
     if (el.hasAttribute('data-panel')) { stop(); st.panel = el.getAttribute('data-panel'); render(); window.scrollTo(0, 0); return; }
     var a = el.getAttribute('data-act');
