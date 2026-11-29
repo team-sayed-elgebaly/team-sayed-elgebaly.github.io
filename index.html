@@ -224,6 +224,10 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 .we-hit-txt{line-height:1.6}
 
 .we-tier-gb,.we-tier-days{direction:ltr;unicode-bidi:isolate}
+.we-panel-h .we-panel-en{font-size:20px;font-weight:800;letter-spacing:.2px;opacity:1;margin:0;text-align:start}
+.we-tile-s .we-tile-en{font-size:16px;font-weight:800;text-align:start}
+.we-ix-s{direction:ltr;text-align:left}
+.we-hit-sec{direction:ltr}
 </style></head><body><div id="app"></div><script>var TOPICS = [
 { id:'ivr', icon:'📞', title:'IVR Menu', sub:'ارقام التحويل للأقسام التانية', panels:[
  { id:'ivr1', ar:'ارقام التحويل للأقسام التانية', en:'IVR Menu', note:'اختار القسم المناسب .. وهنوصلك في أسرع وقت',
@@ -356,6 +360,18 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
    {tone:'plain', h:'Need Change Customer Category', ar:'هنقول للعميل ان خطه انضاف على قنه غلط ونوديه على الفرع بالاوراق المطلوبه للتقديم\nوافق: هنقفل الشكوى ADF كود 63\nرفض: هنقفل الشكوى ADF بكود 61'} ] } ] }
 ];
 
+(function(){
+var T2={ivr1:'IVR Menu',adj1:'Conditions',adj2:'Validation',adj3:'Compensation',adj4:'Creation',adj5:'Limit Query',adj6:'SR Options',
+rj1:'Status',rj2:'Disconnect the cable',rj3:'Hold and call the landline',rj4:'Reconnect and check',rj5:'By line status',rj6:'BSS – SR',rj7:'If the customer asks: why this step?',
+cons1:'Consumption',v1:'Cases',v2:'Alerts',v3:'Visit details',v4:'Notes',c1:'Normal Troubleshoot',c2:'4 System Actions',c3:'SR',d1:'Installation visit Dispatch',d2:'Delay added?',d3:'Errors'};
+var HM={'حالة استثنائية':'Exception','طريقة التواصل':'Contact method','المصاريف':'Fees','لو حصل تأخير':'If delayed','معلومة داخلية، ما تتقالش للعميل':'Internal info, do not tell the customer',
+'لو نفس المشكلة · One SR':'Same problem · One SR','لو مشكلة مختلفة · Two SR':'Different problem · Two SR','Other Result أو Technical Dispatch':'Other Result or Technical Dispatch',
+'لسه في الـ5 ايام':'Still within 5 days','عدت 5 ايام':'Over 5 days','مش معمول':'No delay added','معمول ديلاي · مكتوب فيه مدة · المدة معدتش':'Delay added · duration written · not expired yet',
+'معمول ديلاي · مكتوب فيه مدة · المدة بتاعتها عدت':'Delay added · duration written · expired','معمول ديلاي · مش مكتوب فيها مدة':'Delay added · no duration written',
+'FO Fiber Delay SLA update · لقيتها · المدة اللي فيها معدتش':'FO Fiber Delay SLA update · found · duration not expired','FO Fiber Delay SLA update · لقيتها · المدة اللي فيها عدت':'FO Fiber Delay SLA update · found · duration expired','FO Fiber Delay SLA update · ملقيتهاش':'FO Fiber Delay SLA update · not found'};
+TOPICS.forEach(function(t){t.panels.forEach(function(p){p.t=T2[p.id]||p.en||p.ar;(function w(l){(l||[]).forEach(function(i){if(i.h&&HM[i.h])i.h=HM[i.h];w(i.items)})})(p.items)})});
+})();
+
 (function () {
   var BG = ['linear-gradient(135deg,#2a1240,#5b2a86)', 'linear-gradient(135deg,#5b2a86,#e6007e)', 'linear-gradient(135deg,#e6007e,#a3005a)', 'linear-gradient(135deg,#ffc800,#ffdf5e)'];
   var MARKS = { ok: '✓', no: '✕', warn: '!', plain: '•' };
@@ -381,7 +397,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
       '<span class="we-item-ar">' + nl(i.ar) + '</span>' + (i.en ? '<span class="we-item-en" dir="ltr">' + esc(i.en) + '</span>' : '') + '</span>' + btn(id) + '</div>';
   }
   function panelHtml(t, p) {
-    var n = idx(t), h = '<section class="we-panel"><h3 class="we-panel-h" style="background:' + BG[n % 4] + ';color:' + ink(n) + '"><span class="we-panel-ar">' + esc(p.ar) + '</span>' + (p.en && !/^\d+$/.test(p.en) ? '<span class="we-panel-en" dir="ltr">' + esc(p.en) + '</span>' : '') + '</h3>';
+    var n = idx(t), h = '<section class="we-panel"><h3 class="we-panel-h" style="background:' + BG[n % 4] + ';color:' + ink(n) + '"><span class="we-panel-en" dir="ltr">' + esc(p.t) + '</span></h3>';
     if (p.path) h += '<ol class="we-path">' + p.path.map(function (s) { return '<li dir="ltr">' + esc(s) + '</li>'; }).join('') + '</ol>';
     if (p.tiers) h += '<div class="we-tiers">' + p.tiers.map(function (t2) { var id = 't' + (uid++); texts[id] = t2.gb + '، ' + t2.days + '، ' + t2.who + '، ' + t2.range; return '<div class="we-tier"><div class="we-tier-top"><span class="we-tier-gb">' + esc(t2.gb) + '</span><span class="we-tier-days">' + esc(t2.days) + '</span>' + btn(id) + '</div><div class="we-tier-who" dir="ltr">' + esc(t2.who) + '</div><div class="we-tier-range" dir="ltr">' + esc(t2.range) + '</div><div class="we-tier-plans" dir="ltr">' + esc(t2.plans) + '</div></div>'; }).join('') + '</div>';
     if (p.items) h += '<div class="we-items">' + p.items.map(function (i) { return item(i, p.id); }).join('') + '</div>';
@@ -407,7 +423,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
   function render() {
     var t = st.topic ? findT(st.topic) : null, p = t && st.panel ? findP(t, st.panel) : null, q = st.q.trim();
     var atHome = !t && !q && !st.index;
-    var title = q ? 'نتائج البحث' : st.index ? 'الفهرس' : p ? p.ar : t ? t.title : '';
+    var title = q ? 'نتائج البحث' : st.index ? 'الفهرس' : p ? p.t : t ? t.title : '';
     var h = '<header class="we-head"><h1>Team Sayed elgebaly</h1></header><div class="we-bar"><button type="button" class="we-btn" data-act="menu" aria-label="المنيو">☰</button>' +
       (atHome ? '' : '<button type="button" class="we-btn" data-act="back" aria-label="رجوع">→</button>') +
       '<span class="we-bar-t" dir="auto">' + esc(title) + '</span><button type="button" class="we-btn" data-act="index" aria-label="الفهرس">📑</button><button type="button" class="we-btn" data-act="search" aria-label="بحث">🔍</button></div>';
@@ -415,15 +431,15 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
     if (st.searching || q) h += '<input id="q" class="we-input" type="search" value="' + esc(st.q) + '" placeholder="دوّر على كلمة...">';
     if (q) {
       var needle = q.toLowerCase(), n = 0, hits = '';
-      TOPICS.forEach(function (tt) { tt.panels.forEach(function (pp) { if (plain(pp).indexOf(needle) > -1 || tt.title.toLowerCase().indexOf(needle) > -1) { n++; hits += '<button type="button" class="we-hit" data-topic="' + tt.id + '" data-panel="' + pp.id + '"><span class="we-hit-sec" dir="auto">' + ico(tt.id) + ' ' + esc(tt.title) + ' › ' + esc(pp.ar) + '</span><span class="we-hit-txt" dir="auto">' + esc(snip(pp, needle)) + '</span></button>'; } }); });
+      TOPICS.forEach(function (tt) { tt.panels.forEach(function (pp) { if (plain(pp).indexOf(needle) > -1 || tt.title.toLowerCase().indexOf(needle) > -1) { n++; hits += '<button type="button" class="we-hit" data-topic="' + tt.id + '" data-panel="' + pp.id + '"><span class="we-hit-sec" dir="auto">' + ico(tt.id) + ' ' + esc(tt.title) + ' › ' + esc(pp.t) + '</span><span class="we-hit-txt" dir="auto">' + esc(snip(pp, needle)) + '</span></button>'; } }); });
       h += '<div>' + (n ? hits : '<p class="we-empty">مفيش نتائج للكلمة دي. جرّب كلمة تانية.</p>') + '</div>';
     } else if (st.index) {
-      h += '<div class="we-index">' + TOPICS.map(function (x, i) { return '<div class="we-ix"><button type="button" class="we-ix-t" style="background:' + BG[i % 4] + ';color:' + ink(i) + '" data-topic="' + x.id + '" dir="ltr">' + ico(x.id) + ' ' + esc(x.title) + '</button>' + (x.panels.length > 1 ? x.panels.map(function (pp) { return '<button type="button" class="we-ix-s" data-topic="' + x.id + '" data-panel="' + pp.id + '">' + esc(pp.ar) + '</button>'; }).join('') : '') + '</div>'; }).join('') + '</div>';
+      h += '<div class="we-index">' + TOPICS.map(function (x, i) { return '<div class="we-ix"><button type="button" class="we-ix-t" style="background:' + BG[i % 4] + ';color:' + ink(i) + '" data-topic="' + x.id + '" dir="ltr">' + ico(x.id) + ' ' + esc(x.title) + '</button>' + (x.panels.length > 1 ? x.panels.map(function (pp) { return '<button type="button" class="we-ix-s" data-topic="' + x.id + '" data-panel="' + pp.id + '">' + esc(pp.t) + '</button>'; }).join('') : '') + '</div>'; }).join('') + '</div>';
     } else if (!t) {
       h += '<div class="we-pills">' + TOPICS.map(function (x, i) { return '<button type="button" class="we-pill we-pill-' + (i % 3) + '" data-topic="' + x.id + '"><span class="we-pill-ic">' + ico(x.id) + '</span><span class="we-pill-x"><span class="we-pill-t" dir="ltr">' + esc(x.title) + '</span><span class="we-pill-s" dir="auto">' + esc(x.sub) + '</span></span></button>'; }).join('') + '</div>';
     } else if (!p) {
       var k = idx(t);
-      h += '<p class="we-sub" dir="auto">' + esc(t.sub) + '</p><div class="we-grid">' + t.panels.map(function (pp, i) { return '<button type="button" class="we-tile we-tile-s" style="background:' + BG[k % 4] + ';color:' + ink(k) + '" data-panel="' + pp.id + '"><span class="we-tile-n">' + (i + 1) + '</span><span class="we-tile-ar" dir="auto">' + esc(pp.ar) + '</span>' + (pp.en && !/^\d+$/.test(pp.en) ? '<span class="we-tile-en" dir="ltr">' + esc(pp.en) + '</span>' : '') + '</button>'; }).join('') + '</div>';
+      h += '<p class="we-sub" dir="auto">' + esc(t.sub) + '</p><div class="we-grid">' + t.panels.map(function (pp, i) { return '<button type="button" class="we-tile we-tile-s" style="background:' + BG[k % 4] + ';color:' + ink(k) + '" data-panel="' + pp.id + '"><span class="we-tile-n">' + (i + 1) + '</span><span class="we-tile-en" dir="ltr">' + esc(pp.t) + '</span></button>'; }).join('') + '</div>';
     } else h += panelHtml(t, p);
     if (st.note) h += '<p class="we-note">' + esc(st.note) + '</p>';
     var focus = document.activeElement && document.activeElement.id === 'q';
