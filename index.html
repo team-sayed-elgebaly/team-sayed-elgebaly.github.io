@@ -263,16 +263,18 @@ body { background: #f6f1fa; font-family: "KMR Melange Grotesk", -apple-system, "
    note:'Ref / wiki tech - front line - visits - technical Visits' } ] },
 
 { id:'ccfu', icon:'🎧', title:'CC Follow Up', sub:'لو العميل بيتابع على شكوى موجودة في قسم المتابعة', panels:[
- { id:'c1', ar:'الحالة', en:'Case', items:[
-   {tone:'plain', ar:'لو العميل بيتابع على شكوى موجودة في قسم المتابعة وعنده مشكلة فنية: هنمشي نورمال ترلشووت علي التيكت ميكر', en:'Normal Troubleshoot'} ] },
- { id:'c2', ar:'لو وصلت للتصعيد: هنعمل 4 سيستم اكشن', en:'Escalation', items:[
-   {tone:'step', n:1, h:'TTS', ar:'هنأيدت الترلشووت اللي مشناها في التيكت علي TTS'},
+ { id:'c1', ar:'لو العميل بيتابع على شكوى موجودة في قسم المتابعة', en:'Normal Troubleshoot', items:[
+   {tone:'plain', ar:'و عنده مشكلة فنية'},
+   {tone:'plain', ar:'هنمشي نورمال ترلشووت علي التيكت ميكر', en:'Normal Troubleshoot'} ] },
+ { id:'c2', ar:'لو وصلت للتصعيد', en:'هنعمل 4 سيستم اكشن', items:[
+   {tone:'step', n:1, h:'TTS', ar:'هنأيدت الترلشوووت اللي مشناها في التيكت علي TTS'},
    {tone:'step', n:2, h:'IR TTS case', ar:'هنكريت IR TTS case بنوع المشكلة اللي تعاملنا معاها'},
-   {tone:'step', n:3, h:'WE Mobile', ar:'هنعرض وي موبايل (لو العميل متعوضش علي التيكت قبل كدا ولازم يكون عدت 24 ساعة من أول تصعيد)'},
+   {tone:'step', n:3, h:'WE Mobile', ar:'هنعرض وي موبايل\n(لو العميل متعوضش علي التيكت قبل كدا ولازم يكون عدت 24 ساعة من أول تصعيد)'},
    {tone:'step', n:4, h:'SR', ar:'هنعمل Sr'} ] },
- { id:'c3', ar:'تفاصيل الـ SR', en:'SR details', items:[
+ { id:'c3', ar:'تفاصيل الـ SR', en:'SR', items:[
    {tone:'ok', h:'لو نفس المشكلة · One SR', ar:'هنكريت one Sr\nCase → Follow up → Re escalation'},
-   {tone:'warn', h:'لو مشكلة مختلفة · Two SR', ar:'الأولى (SR 1): Open case → Solved، As per close code\nالتانية (SR 2): New case → Needs to be escalated'} ] } ] },
+   {tone:'warn', h:'لو مشكلة مختلفة · Two SR', ar:'الاولى: Open case → Solved، As per close code\nالتانية: New case → Needs to be escalated'} ],
+   note:'Good Support = Happy Customers' } ] },
 
 { id:'disp', icon:'🚚', title:'Installation visit Dispatch', sub:'5 أيام · لسه في الـ5 ايام / عدت 5 ايام', panels:[
  { id:'d1', ar:'5 أيام', en:'Installation visit Dispatch', items:[
