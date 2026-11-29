@@ -228,6 +228,32 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;background-ima
 .we-tile-s .we-tile-en{font-size:16px;font-weight:800;text-align:start}
 .we-ix-s{direction:ltr;text-align:left}
 .we-hit-sec{direction:ltr}
+
+/* v3 hierarchy */
+.we-panel-h{border-bottom:4px solid #ffc800;padding:18px 20px}
+.we-panel-h .we-panel-en{font-size:21px;font-weight:800}
+.we-items{padding:10px 14px 14px;display:block}
+.we-item{align-items:flex-start;gap:12px;padding:16px 12px;margin:0 0 10px;border:1px solid #efe5f8;border-radius:14px;background:#fff;box-shadow:0 1px 0 rgba(91,42,134,.05)}
+.we-item-ok{background:#fff;border-inline-start:4px solid #2fa66a}
+.we-item-warn{background:#fff8e3;border-color:#f6dc8a;border-inline-start:4px solid #f0a800}
+.we-item-no{background:#fff0f2;border-color:#f5c2cb;border-inline-start:4px solid #d6264a}
+.we-item-plain,.we-item-step{border-inline-start:4px solid #8b4dc4}
+.we-item-body{display:block;min-width:0;flex:1}
+.we-item-h{display:block;font-size:13px;font-weight:800;color:#c4006a;letter-spacing:.2px;margin-bottom:6px;line-height:1.5}
+.we-item-ar{display:block;font-size:17.5px;line-height:1.95;font-weight:500;color:#1f1030}
+.we-item-en{display:block;font-size:13px;line-height:1.6;color:#6f5a88;margin-top:8px;padding-top:8px;border-top:1px dashed #e3d6f2;text-align:left;font-weight:600}
+.lt{unicode-bidi:isolate;font-weight:700;color:#4a1d78;background:#f3e9fb;border-radius:6px;padding:1px 6px;font-size:.93em;line-height:1.4;white-space:normal}
+.we-item-warn .lt{background:#ffecb3;color:#5a3b00}
+.we-item-no .lt{background:#ffdbe2;color:#7d0f2a}
+.we-script{background:#f6ecff;border:1px solid #d9bdf0;border-inline-start:5px solid #7a2fb5;border-radius:14px;padding:16px;margin:6px 14px 14px}
+.we-script-t{font-size:12px;font-weight:800;color:#7a2fb5;letter-spacing:.4px;margin-bottom:8px}
+.we-script p{font-size:17px;line-height:1.95;margin:0;color:#2a1240}
+.we-note{background:#fff8e3;border:1px solid #f6dc8a;border-radius:12px;padding:12px 14px;margin:8px 14px 16px;font-size:14.5px;line-height:1.8;color:#5a3b00}
+.we-chip{font-weight:700}
+.we-card{border:1px solid #efe5f8;border-radius:14px;padding:6px 14px;margin-bottom:10px}
+.we-card-v{font-weight:700}
+.we-table .we-tr span{padding:10px 8px;line-height:1.6}
+.lt{display:inline-block;max-width:100%;margin:2px 1px;vertical-align:baseline}
 </style></head><body><div id="app"></div><script>var TOPICS = [
 { id:'ivr', icon:'📞', title:'IVR Menu', sub:'ارقام التحويل للأقسام التانية', panels:[
  { id:'ivr1', ar:'ارقام التحويل للأقسام التانية', en:'IVR Menu', note:'اختار القسم المناسب .. وهنوصلك في أسرع وقت',
@@ -386,6 +412,9 @@ TOPICS.forEach(function(t){t.panels.forEach(function(p){p.t=T2[p.id]||p.en||p.ar
   function findP(t, id) { for (var i = 0; i < t.panels.length; i++) if (t.panels[i].id === id) return t.panels[i]; return null; }
   function idx(t) { return TOPICS.indexOf(t); }
   function ink(i) { return i % 4 === 3 ? '#2a1240' : '#fff'; }
+  var LT = /\(?[A-Za-z0-9][A-Za-z0-9 .,+\/&_|%:'()\u2013\u2192-]*[A-Za-z0-9)%]|[A-Za-z0-9]/g;
+  function rich(s) { return esc(s).replace(LT, function (m) { return '<bdi class="lt" dir="ltr">' + m + '</bdi>'; }).replace(/\n/g, '<br>'); }
+  function dr(s) { return /[\u0600-\u06FF]/.test(s) ? 'rtl' : 'ltr'; }
   function stop() {}
   function btn() { return ''; }
   function item(i, key) {
@@ -394,23 +423,23 @@ TOPICS.forEach(function(t){t.panels.forEach(function(p){p.t=T2[p.id]||p.en||p.ar
     var mark = i.tone === 'step' ? (i.n || '') : MARKS[i.tone];
     return '<div class="we-item we-item-' + i.tone + '"><span class="we-mark">' + mark + '</span><span class="we-item-body">' +
       (i.h ? '<span class="we-item-h" dir="auto">' + nl(i.h) + '</span>' : '') +
-      '<span class="we-item-ar">' + nl(i.ar) + '</span>' + (i.en ? '<span class="we-item-en" dir="ltr">' + esc(i.en) + '</span>' : '') + '</span>' + btn(id) + '</div>';
+      '<span class="we-item-ar" dir="' + dr(i.ar) + '">' + rich(i.ar) + '</span>' + (i.en ? '<span class="we-item-en" dir="ltr">' + esc(i.en) + '</span>' : '') + '</span>' + btn(id) + '</div>';
   }
   function panelHtml(t, p) {
     var n = idx(t), h = '<section class="we-panel"><h3 class="we-panel-h" style="background:' + BG[n % 4] + ';color:' + ink(n) + '"><span class="we-panel-en" dir="ltr">' + esc(p.t) + '</span></h3>';
     if (p.path) h += '<ol class="we-path">' + p.path.map(function (s) { return '<li dir="ltr">' + esc(s) + '</li>'; }).join('') + '</ol>';
     if (p.tiers) h += '<div class="we-tiers">' + p.tiers.map(function (t2) { var id = 't' + (uid++); texts[id] = t2.gb + '، ' + t2.days + '، ' + t2.who + '، ' + t2.range; return '<div class="we-tier"><div class="we-tier-top"><span class="we-tier-gb">' + esc(t2.gb) + '</span><span class="we-tier-days">' + esc(t2.days) + '</span>' + btn(id) + '</div><div class="we-tier-who" dir="ltr">' + esc(t2.who) + '</div><div class="we-tier-range" dir="ltr">' + esc(t2.range) + '</div><div class="we-tier-plans" dir="ltr">' + esc(t2.plans) + '</div></div>'; }).join('') + '</div>';
     if (p.items) h += '<div class="we-items">' + p.items.map(function (i) { return item(i, p.id); }).join('') + '</div>';
-    if (p.script) { var sid = 's' + (uid++); texts[sid] = p.script; h += '<div class="we-script"><div class="we-script-t">Script للعميل</div><p>' + esc(p.script) + '</p>' + btn(sid) + '</div>'; }
+    if (p.script) { var sid = 's' + (uid++); texts[sid] = p.script; h += '<div class="we-script"><div class="we-script-t">Script للعميل</div><p dir="' + dr(p.script) + '">' + rich(p.script) + '</p>' + btn(sid) + '</div>'; }
     if (p.table && p.table.head.length > 3) {
       h += '<div class="we-cards">' + p.table.rows.map(function (r) { return '<div class="we-card">' + r.map(function (x, i) { return '<div class="we-card-r"><span class="we-card-k" dir="auto">' + esc(p.table.head[i]) + '</span><span class="we-card-v" dir="auto">' + esc(x) + '</span></div>'; }).join('') + '</div>'; }).join('') + '</div>';
     } else if (p.table) {
       var c = p.table.head.length, two = c === 2 ? ' we-tr-2' : c === 3 ? ' we-tr-3' : '';
       h += '<div class="we-table" dir="' + (/[\u0600-\u06FF]/.test(p.table.head[0]) ? 'rtl' : 'ltr') + '"><div class="we-tr we-th' + two + '">' + p.table.head.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
-        p.table.rows.map(function (r) { return '<div class="we-tr' + two + '">' + r.map(function (x, i) { return '<span dir="auto">' + esc(x) + '</span>'; }).join('') + '</div>'; }).join('') + '</div>';
+        p.table.rows.map(function (r) { return '<div class="we-tr' + two + '">' + r.map(function (x, i) { return '<span dir="' + dr(x) + '">' + rich(x) + '</span>'; }).join('') + '</div>'; }).join('') + '</div>';
     }
-    if (p.chips) h += '<div class="we-chips">' + p.chips.map(function (c) { return '<span class="we-chip" dir="auto">' + esc(c) + '</span>'; }).join('') + '</div>';
-    if (p.note) h += '<p class="we-note" dir="auto">' + esc(p.note) + '</p>';
+    if (p.chips) h += '<div class="we-chips">' + p.chips.map(function (c) { return '<span class="we-chip" dir="' + dr(c) + '">' + rich(c) + '</span>'; }).join('') + '</div>';
+    if (p.note) h += '<p class="we-note" dir="' + dr(p.note) + '">' + rich(p.note) + '</p>';
     return h + '</section>';
   }
   function plain(p) {
